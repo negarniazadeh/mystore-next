@@ -1,0 +1,57 @@
+"use client";
+
+import { useState } from "react";
+import SearchFilter from "@/components/SearchFilter";
+
+interface StoreLayoutProps {
+  children: React.ReactNode;
+}
+
+function StoreLayout({ children }: StoreLayoutProps) {
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
+
+  function toggleFilter() {
+    setIsFilterOpen((prev) => !prev);
+  }
+
+  return (
+    <div dir="rtl">
+      {/* Header */}
+      <div className="mb-5 flex items-center justify-between">
+        <button
+          type="button"
+          onClick={toggleFilter}
+          aria-expanded={isFilterOpen}
+          aria-controls="store-filter"
+          aria-label={
+            isFilterOpen ? "بستن فیلتر محصولات" : "باز کردن فیلتر محصولات"
+          }
+          className="flex items-center gap-2 rounded-lg border border-cream-border px-3 py-2 text-sm font-semibold text-brown transition hover:bg-orange/10"
+        >
+          {" "}
+          <span aria-hidden="true">{isFilterOpen ? "−" : "+"}</span>
+          <span>فیلتر محصولات</span>
+        </button>
+      </div>
+
+      {/* Products and Filter */}
+      <div
+        className={`grid items-stretch gap-4 ${
+          isFilterOpen
+            ? "grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)]"
+            : "grid-cols-1"
+        }`}
+      >
+        {isFilterOpen && (
+          <div id="store-filter" className="h-full">
+            <SearchFilter />
+          </div>
+        )}
+
+        <div className="min-w-0">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+export default StoreLayout;
