@@ -10,7 +10,7 @@ async function HomePage() {
           دنیای تکنولوژی، یک انتخاب هوشمندانه
         </span>
 
-        <h1 className="mb-4 w-full text-[52px] font-extrabold leading-[1.5] tracking-tight text-brown">
+        <h1 className="mb-4 w-full text-[52px] font-extrabold leading-normal tracking-tight text-brown">
           تجربه‌ای متفاوت
           <br />
           از دنیای
@@ -40,7 +40,7 @@ async function HomePage() {
       </div>
 
       {/* Hero Image */}
-      <div className="relative mx-auto h-[420px] w-[85%] overflow-hidden rounded-[2rem]">
+      <div className="relative mx-auto h-105 w-[85%] overflow-hidden rounded-4xl">
         <Image
           src="/images/p1.png"
           alt="محصولات دیجیتال فروشگاه"

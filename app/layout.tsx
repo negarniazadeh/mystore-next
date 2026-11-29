@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Layout from "@/components/Layout";
 import ShoppingCartContextProvider from "@/contex/ShoppingCartContext";
 import localFont from "next/font/local";
 
@@ -51,10 +50,8 @@ const iranYekan = localFont({
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={`${dana.variable} ${iranYekan.variable}  `}>
-        <ShoppingCartContextProvider>
-          <Layout>{children}</Layout>
-        </ShoppingCartContextProvider>
+      <body className={`${dana.variable} ${iranYekan.variable}`}>
+        <ShoppingCartContextProvider>{children}</ShoppingCartContextProvider>
       </body>
     </html>
   );
