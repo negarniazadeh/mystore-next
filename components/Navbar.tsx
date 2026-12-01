@@ -67,13 +67,14 @@ function NavbarContent() {
           </button>
 
           {/* Account */}
-          <button
+          <Link
+            href="/admin/products"
             type="button"
             aria-label="حساب کاربری"
             className="transition-colors hover:text-orange"
           >
             <UserRound size={21} strokeWidth={1.7} />
-          </button>
+          </Link>
 
           {/* Shopping Cart */}
           <Link

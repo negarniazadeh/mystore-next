@@ -1,14 +1,32 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
+
 import {
   LayoutDashboard,
   Package,
   ShoppingCart,
   Users,
   Settings,
+  Store,
+  LogOut,
 } from "lucide-react";
+
+import {
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupLabel,
+  SidebarGroupContent,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarSeparator,
+} from "@/components/ui/sidebar";
 
 const menuItems = [
   {
@@ -38,42 +56,97 @@ const menuItems = [
   },
 ];
 
-function AdminSidebar() {
+function SidebarNavigation() {
   const pathname = usePathname();
 
   return (
-    <aside className="w-64 min-h-screen bg-[#39291d] text-white p-5">
-      <div className="text-2xl font-bold mb-10 text-center">MY STORE</div>
+    <SidebarMenu>
+      {menuItems.map((item) => {
+        const isActive =
+          item.href === "/admin"
+            ? pathname === "/admin"
+            : pathname.startsWith(item.href);
 
-      <nav>
-        <ul className="space-y-2">
-          {menuItems.map((item) => {
-            const isActive =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
+        const Icon = item.icon;
 
-            const Icon = item.icon;
+        return (
+          <SidebarMenuItem key={item.href}>
+            <SidebarMenuButton
+              render={<Link href={item.href} />}
+              isActive={isActive}
+              tooltip={item.title}
+              className="h-11"
+            >
+              <Icon />
+              <span>{item.title}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
+    </SidebarMenu>
+  );
+}
 
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={`flex items-center gap-3 rounded-lg px-4 py-3 transition-colors ${
-                    isActive
-                      ? "bg-[#ed7d18] text-white"
-                      : "text-[#eee5d9] hover:bg-[#513c2c]"
-                  }`}
-                >
-                  <Icon size={20} />
-                  <span>{item.title}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </aside>
+function AdminSidebar() {
+  return (
+    <Sidebar
+      side="right"
+      collapsible="offcanvas"
+      variant="sidebar"
+      dir="rtl"
+      className="border-l"
+    >
+      <SidebarHeader className="h-20 justify-center px-4">
+        <Link href="/admin" className="flex items-center gap-3 px-2">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
+            <Store className="size-5" />
+          </div>
+
+          <span className="text-lg font-bold tracking-tight">MY STORE</span>
+        </Link>
+      </SidebarHeader>
+
+      <SidebarSeparator />
+
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel>مدیریت فروشگاه</SidebarGroupLabel>
+
+          <SidebarGroupContent>
+            <Suspense fallback={<div className="h-40" />}>
+              <SidebarNavigation />
+            </Suspense>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+
+      <SidebarSeparator />
+
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              render={<Link href="/" />}
+              tooltip="مشاهده فروشگاه"
+              className="h-11"
+            >
+              <Store />
+              <span>مشاهده فروشگاه</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              tooltip="خروج از حساب"
+              className="h-11 text-destructive hover:text-destructive"
+            >
+              <LogOut />
+              <span>خروج از حساب</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
+    </Sidebar>
   );
 }
 

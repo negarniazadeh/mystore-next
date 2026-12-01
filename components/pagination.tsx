@@ -8,6 +8,7 @@ interface Props {
   search?: string;
   minPrice?: number;
   maxPrice?: number;
+  basePath?: string;
 }
 
 function Pagination({
@@ -18,6 +19,7 @@ function Pagination({
   search,
   minPrice,
   maxPrice,
+  basePath = "/store",
 }: Props) {
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
@@ -39,7 +41,7 @@ function Pagination({
       params.set("maxPrice", String(maxPrice));
     }
 
-    return `/store?${params.toString()}`;
+    return `${basePath}?${params.toString()}`;
   }
 
   return (

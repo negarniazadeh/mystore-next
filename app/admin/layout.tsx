@@ -1,6 +1,9 @@
 import React from "react";
+
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminHeader from "@/components/admin/AdminHeader";
+
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -8,15 +11,17 @@ interface AdminLayoutProps {
 
 function AdminLayout({ children }: AdminLayoutProps) {
   return (
-    <div className="min-h-screen flex bg-[#f8f3ea]" dir="rtl">
-      <AdminSidebar />
+    <SidebarProvider defaultOpen={true}>
+      <div className="admin-theme flex min-h-svh w-full" dir="rtl">
+        <AdminSidebar />
 
-      <div className="flex-1 min-w-0">
-        <AdminHeader />
+        <SidebarInset className="min-w-0 flex-1">
+          <AdminHeader />
 
-        <main className="p-8">{children}</main>
+          <main className="min-w-0 p-4 sm:p-6 lg:p-8">{children}</main>
+        </SidebarInset>
       </div>
-    </div>
+    </SidebarProvider>
   );
 }
 

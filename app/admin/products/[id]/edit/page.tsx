@@ -1,0 +1,65 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+
+import { getProductById } from "@/services/productApi";
+import ProductsForm from "@/components/admin/products/ProductsForm";
+import { Skeleton } from "@/components/ui/skeleton";
+
+interface EditProductPageProps {
+  params: Promise<{
+    id: string;
+  }>;
+}
+
+async function EditProductContent({ params }: EditProductPageProps) {
+  const { id } = await params;
+
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    notFound();
+  }
+
+  const product = await getProductById(productId);
+
+  if (!product) {
+    notFound();
+  }
+
+  return (
+    <div className="max-w-2xl rounded-xl border bg-card p-6">
+      <ProductsForm initialData={product} />
+    </div>
+  );
+}
+
+function EditProductLoading() {
+  return (
+    <div className="max-w-2xl space-y-5 rounded-xl border bg-card p-6">
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-24 w-full" />
+      <Skeleton className="h-10 w-full" />
+      <Skeleton className="h-10 w-full" />
+    </div>
+  );
+}
+
+function EditProductPage({ params }: EditProductPageProps) {
+  return (
+    <div>
+      <div className="mb-8">
+        <h2 className="text-2xl font-bold">ویرایش محصول</h2>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          اطلاعات محصول موردنظر را ویرایش کنید.
+        </p>
+      </div>
+
+      <Suspense fallback={<EditProductLoading />}>
+        <EditProductContent params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+export default EditProductPage;

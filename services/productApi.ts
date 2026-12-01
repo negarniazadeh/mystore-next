@@ -46,7 +46,7 @@ export async function getProducts(
   return res.json();
 }
 
-export async function getProductById(id: string): Promise<IProduct | null> {
+export async function getProductById(id: number): Promise<IProduct | null> {
   const res = await fetch(`${API_URL}/${id}`);
   if (res.status === 404) {
     return null;
@@ -55,4 +55,55 @@ export async function getProductById(id: string): Promise<IProduct | null> {
     throw new Error("Failed to fetch product");
   }
   return res.json();
+}
+
+export type CreateProductInput = Omit<IProduct, "id">;
+
+export type UpdateProductInput = Partial<CreateProductInput>;
+
+export async function createProduct(
+  product: CreateProductInput,
+): Promise<IProduct> {
+  const res = await fetch(API_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(product),
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to create product");
+  }
+
+  return res.json();
+}
+
+export async function updateProduct(
+  id: number,
+  product: UpdateProductInput,
+): Promise<IProduct> {
+  const res = await fetch(`${API_URL}/${id}`, {
+    method: "PATCH",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(product),
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to update product");
+  }
+
+  return res.json();
+}
+
+export async function deleteProduct(id: number): Promise<void> {
+  const res = await fetch(`${API_URL}/${id}`, {
+    method: "DELETE",
+  });
+
+  if (!res.ok) {
+    throw new Error("Failed to delete product");
+  }
 }
