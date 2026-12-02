@@ -11,7 +11,7 @@ function NewProductPage() {
         </p>
       </div>
 
-      <div className="max-w-2xl rounded-xl border bg-card p-6">
+      <div className="mx-auto w-full max-w-4xl rounded-xl border bg-card p-6">
         <ProductForm />
       </div>
     </div>

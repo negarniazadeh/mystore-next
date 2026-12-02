@@ -3,8 +3,9 @@
 import AddToCart from "@/components/AddToCart";
 import Container from "@/components/Container";
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
-import { ICoupon } from "@/services/couponApi";
-import { getProductById, IProduct } from "@/services/productApi";
+import type { ICoupon } from "@/services/couponApi";
+import { getProductById, type IProduct } from "@/services/productApi";
+import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -26,7 +27,6 @@ function CartContent() {
   const [retryCount, setRetryCount] = useState(0);
 
   // Discount states
-
   const [appliedCoupon, setAppliedCoupon] = useState<ICoupon | null>(null);
 
   // Fetch cart products
@@ -40,7 +40,7 @@ function CartContent() {
         setIsLoading(true);
         setError(null);
 
-        const productIds = cartProductIds.split(",");
+        const productIds = cartProductIds.split(",").map(Number);
 
         const productsData = await Promise.all(
           productIds.map((id) => getProductById(id)),
@@ -210,79 +210,91 @@ function CartContent() {
         <div className="grid grid-cols-[2fr_1fr] items-start gap-8">
           {/* Cart Products */}
           <div className="space-y-6">
-            {validCartProducts.map((product) => (
-              <div
-                key={product.id}
-                className="grid grid-cols-[1fr_2fr] items-center gap-6 overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-5 shadow-sm"
-              >
-                {/* Product Image */}
-                <div className="flex h-52 items-center justify-center overflow-hidden rounded-2xl p-4">
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    width={400}
-                    height={400}
-                    className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
+            {validCartProducts.map((product) => {
+              const primaryImage = getPrimaryImage(product.images);
 
-                {/* Product Details */}
-                <div className="flex flex-col justify-center text-right">
-                  <span className="mb-3 w-fit rounded-full bg-cream px-4 py-2 text-xs font-bold text-caramel">
-                    محصول انتخاب‌شده
-                  </span>
-
-                  <h2 className="mb-3 text-xl font-extrabold text-brown">
-                    {product.title}
-                  </h2>
-
-                  <p className="mb-5 text-sm leading-8 text-muted-brown">
-                    {product.description}
-                  </p>
-
-                  {/* Unit Price */}
-                  <div className="border-t border-cream-border pt-4">
-                    <p className="mb-2 text-xs text-muted-brown">قیمت واحد</p>
-
-                    <p className="text-lg font-bold text-brown">
-                      {product.price.toLocaleString("fa-IR")}
-                      <span className="mr-2 text-xs font-medium text-muted-brown">
-                        تومان
-                      </span>
-                    </p>
-                  </div>
-
-                  {/* Quantity */}
-                  <div className="mt-5 flex items-center justify-between">
-                    <span className="text-sm font-bold text-brown">
-                      تعداد محصول
-                    </span>
-
-                    <span className="rounded-xl border border-cream-border bg-cream px-5 py-2 font-bold text-brown">
-                      {product.qty.toLocaleString("fa-IR")}
-                    </span>
-                  </div>
-
-                  {/* Total Price */}
-                  <div className="mt-5 flex items-center justify-between border-t border-cream-border pt-5">
-                    <div>
-                      <p className="mb-1 text-xs text-muted-brown">
-                        قیمت نهایی
+              return (
+                <div
+                  key={product.id}
+                  className="grid grid-cols-[1fr_2fr] items-center gap-6 overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-5 shadow-sm"
+                >
+                  {/* Product Image */}
+                  <div className="flex h-52 items-center justify-center overflow-hidden rounded-2xl p-4">
+                    {primaryImage ? (
+                      <Image
+                        src={primaryImage}
+                        alt={product.title}
+                        width={400}
+                        height={400}
+                        className="h-full w-full object-contain transition-transform duration-500 hover:scale-105"
+                      />
+                    ) : (
+                      <p className="text-sm text-muted-brown">
+                        تصویری برای این محصول وجود ندارد.
                       </p>
+                    )}
+                  </div>
 
-                      <p className="text-xl font-extrabold text-orange">
-                        {(product.price * product.qty).toLocaleString("fa-IR")}
+                  {/* Product Details */}
+                  <div className="flex flex-col justify-center text-right">
+                    <span className="mb-3 w-fit rounded-full bg-cream px-4 py-2 text-xs font-bold text-caramel">
+                      محصول انتخاب‌شده
+                    </span>
+
+                    <h2 className="mb-3 text-xl font-extrabold text-brown">
+                      {product.title}
+                    </h2>
+
+                    <p className="mb-5 text-sm leading-8 text-muted-brown">
+                      {product.description}
+                    </p>
+
+                    {/* Unit Price */}
+                    <div className="border-t border-cream-border pt-4">
+                      <p className="mb-2 text-xs text-muted-brown">قیمت واحد</p>
+
+                      <p className="text-lg font-bold text-brown">
+                        {product.price.toLocaleString("fa-IR")}
                         <span className="mr-2 text-xs font-medium text-muted-brown">
                           تومان
                         </span>
                       </p>
                     </div>
 
-                    <AddToCart productId={product.id} />
+                    {/* Quantity */}
+                    <div className="mt-5 flex items-center justify-between">
+                      <span className="text-sm font-bold text-brown">
+                        تعداد محصول
+                      </span>
+
+                      <span className="rounded-xl border border-cream-border bg-cream px-5 py-2 font-bold text-brown">
+                        {product.qty.toLocaleString("fa-IR")}
+                      </span>
+                    </div>
+
+                    {/* Total Price */}
+                    <div className="mt-5 flex items-center justify-between border-t border-cream-border pt-5">
+                      <div>
+                        <p className="mb-1 text-xs text-muted-brown">
+                          قیمت نهایی
+                        </p>
+
+                        <p className="text-xl font-extrabold text-orange">
+                          {(product.price * product.qty).toLocaleString(
+                            "fa-IR",
+                          )}
+                          <span className="mr-2 text-xs font-medium text-muted-brown">
+                            تومان
+                          </span>
+                        </p>
+                      </div>
+
+                      <AddToCart productId={product.id} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Order Summary */}

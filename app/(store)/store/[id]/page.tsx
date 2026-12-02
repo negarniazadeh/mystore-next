@@ -1,5 +1,6 @@
 import Container from "@/components/Container";
 import { getProductById } from "@/services/productApi";
+import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -11,11 +12,19 @@ interface Props {
 }
 
 async function ProductContent({ id }: { id: string }) {
-  const product = await getProductById(id);
+  const productId = Number(id);
+
+  if (!Number.isSafeInteger(productId) || productId <= 0) {
+    notFound();
+  }
+
+  const product = await getProductById(productId);
 
   if (!product) {
     notFound();
   }
+
+  const primaryImage = getPrimaryImage(product.images);
 
   return (
     <Container>
@@ -30,15 +39,21 @@ async function ProductContent({ id }: { id: string }) {
 
         <div className="mx-auto grid w-[85%] grid-cols-[1fr_2fr] items-center gap-8 rounded-3xl border border-cream-border bg-warm-white p-6 shadow-sm">
           {/* Product Image */}
-          <div className="flex h-75 items-center justify-center overflow-hidden rounded-2xl  p-5">
-            <Image
-              src={product.image}
-              alt={product.title}
-              width={400}
-              height={400}
-              priority
-              className="h-full w-full object-contain"
-            />
+          <div className="flex h-75 items-center justify-center overflow-hidden rounded-2xl p-5">
+            {primaryImage ? (
+              <Image
+                src={primaryImage}
+                alt={product.title}
+                width={400}
+                height={400}
+                priority
+                className="h-full w-full object-contain"
+              />
+            ) : (
+              <p className="text-sm text-muted-brown">
+                تصویری برای این محصول وجود ندارد.
+              </p>
+            )}
           </div>
 
           {/* Product Details */}
@@ -79,6 +94,7 @@ async function ProductContent({ id }: { id: string }) {
     </Container>
   );
 }
+
 async function ProductPage({ params }: Props) {
   const { id } = await params;
 

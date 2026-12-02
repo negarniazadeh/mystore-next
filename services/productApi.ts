@@ -1,11 +1,16 @@
 const API_URL = "http://localhost:3001/products";
 
+export interface IProductImage {
+  url: string;
+  publicId?: string;
+  isPrimary: boolean;
+}
 export interface IProduct {
   id: number;
   title: string;
   description: string;
   price: number;
-  image: string;
+  images: IProductImage[];
 }
 export interface IProductsResponse {
   first: number;

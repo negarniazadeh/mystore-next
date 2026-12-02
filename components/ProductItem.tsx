@@ -1,3 +1,5 @@
+import { getPrimaryImage } from "@/helpers/getPrimaryImage";
+import { IProductImage } from "@/services/productApi";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -5,21 +7,29 @@ interface IProductItemProps {
   id: number;
   title: string;
   price: number;
-  image: string;
+  images: IProductImage[];
 }
 
-function ProductItem({ id, image, title, price }: IProductItemProps) {
+function ProductItem({ id, images, title, price }: IProductItemProps) {
+  const primaryImage = getPrimaryImage(images);
+
   return (
     <div className="group overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <Link href={`/store/${id}`} className="block overflow-hidden rounded-2xl">
         <div className="h-80 w-full bg-warm-white">
-          <Image
-            src={image}
-            alt={title}
-            width={400}
-            height={300}
-            className=" h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
+          {primaryImage ? (
+            <Image
+              src={primaryImage}
+              alt={title}
+              width={400}
+              height={300}
+              className=" h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          ) : (
+            <div className="flex h-full items-center justify-center text-sm text-muted-brown">
+              تصویری برای این محصول وجود ندارد
+            </div>
+          )}
         </div>
       </Link>
 

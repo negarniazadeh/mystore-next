@@ -5,63 +5,108 @@
       "title": "Xiaomi 14",
       "description": "Xiaomi 14 with 256GB storage",
       "price": 42000000,
-      "image": "/images/small_product-TLP-447512_ff3d7ed3-3a3d-4080-8e77-13340de550a3.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-447512_ff3d7ed3-3a3d-4080-8e77-13340de550a3.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "7",
       "title": "Samsung Galaxy A55",
       "description": "Samsung Galaxy A55 with 256GB storage",
       "price": 28000000,
-      "image": "/images/small_product-TLP-296600_28f8d558-db0d-4d19-a97c-a2e0b499a0a6.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-296600_28f8d558-db0d-4d19-a97c-a2e0b499a0a6.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "8",
       "title": "Samsung Galaxy S24",
       "description": "Samsung Galaxy S24 with 256GB storage",
       "price": 62000000,
-      "image": "/images/small_product-TLP-435739_dd33260f-b649-4498-8de7-f379b9d75ed1.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-435739_dd33260f-b649-4498-8de7-f379b9d75ed1.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "9",
       "title": "iPhone 14",
       "description": "Apple iPhone 14 with 128GB storage",
       "price": 45000000,
-      "image": "/images/small_product-TLP-442895_e391fb7b-89de-4b4b-8a59-6455eb0de500.png"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-442895_e391fb7b-89de-4b4b-8a59-6455eb0de500.png",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "10",
       "title": "Redmi Note 12",
       "description": "Xiaomi Redmi Note 12 with 128GB storage",
       "price": 9500000,
-      "image": "/images/small_product-TLP-596890_d291bb5d-1851-4416-8e33-ccac871c64b9.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-596890_d291bb5d-1851-4416-8e33-ccac871c64b9.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "11",
       "title": "Samsung Galaxy S23",
       "description": "Samsung Galaxy S23 with 256GB storage",
       "price": 48000000,
-      "image": "/images/small_product-TLP-517858_96e08f28-b2d9-462d-bf3d-c013076e3a6e.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-517858_96e08f28-b2d9-462d-bf3d-c013076e3a6e.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "12",
       "title": "iPhone 15 Pro",
       "description": "Apple iPhone 15 Pro with 256GB storage",
       "price": 72000000,
-      "image": "/images/small_product-TLP-594833_8c19a64d-98df-462c-bd0b-70408714e08e.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-594833_8c19a64d-98df-462c-bd0b-70408714e08e.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "13",
       "title": "Xiaomi Redmi Note 13 Pro",
       "description": "Xiaomi Redmi Note 13 Pro with 256GB storage",
       "price": 18000000,
-      "image": "/images/small_product-TLP-596890_d291bb5d-1851-4416-8e33-ccac871c64b9.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-596890_d291bb5d-1851-4416-8e33-ccac871c64b9.webp",
+          "isPrimary": true
+        }
+      ]
     },
     {
       "id": "14",
       "title": "Samsung Galaxy S24 Ultra",
       "description": "Samsung Galaxy S24 Ultra with 512GB storage",
       "price": 95000000,
-      "image": "/images/small_product-TLP-132007_5cdde34e-76d2-4f5a-beac-2c4e7fd6d926.webp"
+      "images": [
+        {
+          "url": "/images/small_product-TLP-132007_5cdde34e-76d2-4f5a-beac-2c4e7fd6d926.webp",
+          "isPrimary": true
+        }
+      ]
     }
   ],
   "coupons": [

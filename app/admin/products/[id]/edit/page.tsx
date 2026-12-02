@@ -27,7 +27,7 @@ async function EditProductContent({ params }: EditProductPageProps) {
   }
 
   return (
-    <div className="max-w-2xl rounded-xl border bg-card p-6">
+    <div className="mx-auto w-full max-w-4xl rounded-xl border bg-card p-6">
       <ProductsForm initialData={product} />
     </div>
   );

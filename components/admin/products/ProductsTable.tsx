@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil } from "lucide-react";
 
-import { IProduct } from "@/services/productApi";
+import type { IProduct } from "@/services/productApi";
 
 import {
   Table,
@@ -15,6 +15,7 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import DeleteProductsDialog from "./DeleteProductsDialog";
+import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 
 interface ProductsTableProps {
   products: IProduct[];
@@ -43,50 +44,60 @@ function ProductsTable({ products }: ProductsTableProps) {
           </TableHeader>
 
           <TableBody>
-            {products.map((product) => (
-              <TableRow key={product.id}>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <Image
-                      src={product.image}
-                      alt={product.title}
-                      width={56}
-                      height={56}
-                      className="rounded-lg object-cover"
-                    />
+            {products.map((product) => {
+              const primaryImage = getPrimaryImage(product.images);
 
-                    <span className="font-medium">{product.title}</span>
-                  </div>
-                </TableCell>
+              return (
+                <TableRow key={product.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      {primaryImage ? (
+                        <Image
+                          src={primaryImage}
+                          alt={product.title}
+                          width={56}
+                          height={56}
+                          className="rounded-lg object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground">
+                          بدون تصویر
+                        </div>
+                      )}
 
-                <TableCell className="text-muted-foreground">
-                  {product.id}
-                </TableCell>
+                      <span className="font-medium">{product.title}</span>
+                    </div>
+                  </TableCell>
 
-                <TableCell className="font-medium">
-                  {product.price.toLocaleString("fa-IR")} تومان
-                </TableCell>
+                  <TableCell className="text-muted-foreground">
+                    {product.id}
+                  </TableCell>
 
-                <TableCell>
-                  <Badge variant="secondary">ثبت‌شده</Badge>
-                </TableCell>
+                  <TableCell className="font-medium">
+                    {product.price.toLocaleString("fa-IR")} تومان
+                  </TableCell>
 
-                <TableCell>
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/admin/products/${product.id}/edit`}
-                      aria-label={`ویرایش ${product.title}`}
-                      title="ویرایش محصول"
-                      className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-orange/10 hover:text-orange"
-                    >
-                      <Pencil size={16} />
-                    </Link>
+                  <TableCell>
+                    <Badge variant="secondary">ثبت‌شده</Badge>
+                  </TableCell>
 
-                    <DeleteProductsDialog product={product} />
-                  </div>
-                </TableCell>
-              </TableRow>
-            ))}
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Link
+                        href={`/admin/products/${product.id}/edit`}
+                        aria-label={`ویرایش ${product.title}`}
+                        title="ویرایش محصول"
+                        className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-orange/10 hover:text-orange"
+                      >
+                        <Pencil size={16} />
+                      </Link>
+
+                      <DeleteProductsDialog product={product} />
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
 
             {products.length === 0 && (
               <TableRow>
