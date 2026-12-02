@@ -7,15 +7,15 @@ type ShoppingCartContextProviderProps = {
 };
 
 type CartItems = {
-  id: number;
+  id: string;
   qty: number;
 };
 
 type TShoppingCartContext = {
   cartItems: CartItems[];
-  addToCart: (id: number) => void;
-  removeFromCart: (id: number) => void;
-  clearCart: (id: number) => void;
+  addToCart: (id: string) => void;
+  removeFromCart: (id: string) => void;
+  clearCart: (id: string) => void;
   totalItemCart: () => number;
 };
 
@@ -38,9 +38,8 @@ function ShoppingCartContextProvider({
 }: ShoppingCartContextProviderProps) {
   const [cartItems, setCartItems] = useState<CartItems[]>([]);
   const [isInitialized, setIsInitialized] = useState(false);
-  console.log(cartItems);
 
-  function addToCart(id: number) {
+  function addToCart(id: string) {
     setCartItems((currentItems) => {
       const existing = currentItems.find((item) => item.id === id);
 
@@ -48,25 +47,26 @@ function ShoppingCartContextProvider({
         return currentItems.map((item) =>
           item.id === id ? { ...item, qty: item.qty + 1 } : item,
         );
-      } else {
-        return [...currentItems, { id, qty: 1 }];
       }
+
+      return [...currentItems, { id, qty: 1 }];
     });
   }
 
-  function removeFromCart(id: number) {
+  function removeFromCart(id: string) {
     setCartItems((currentItems) =>
       currentItems
         .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
-        .filter((item) => item.qty >= 0),
+        .filter((item) => item.qty > 0),
     );
   }
 
-  function clearCart(id: number) {
+  function clearCart(id: string) {
     setCartItems((currentItems) =>
       currentItems.filter((item) => item.id !== id),
     );
   }
+
   function totalItemCart() {
     return cartItems.reduce((accu, curr) => {
       return curr.qty + accu;

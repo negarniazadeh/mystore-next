@@ -2,7 +2,7 @@
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 
 type AddTocartProps = {
-  productId: number;
+  productId: string;
 };
 
 function AddToCart({ productId }: AddTocartProps) {

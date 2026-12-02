@@ -6,7 +6,7 @@ export interface IProductImage {
   isPrimary: boolean;
 }
 export interface IProduct {
-  id: number;
+  id: string;
   title: string;
   description: string;
   price: number;
@@ -51,7 +51,7 @@ export async function getProducts(
   return res.json();
 }
 
-export async function getProductById(id: number): Promise<IProduct | null> {
+export async function getProductById(id: string): Promise<IProduct | null> {
   const res = await fetch(`${API_URL}/${id}`);
   if (res.status === 404) {
     return null;
@@ -85,7 +85,7 @@ export async function createProduct(
 }
 
 export async function updateProduct(
-  id: number,
+  id: string,
   product: UpdateProductInput,
 ): Promise<IProduct> {
   const res = await fetch(`${API_URL}/${id}`, {
@@ -103,7 +103,7 @@ export async function updateProduct(
   return res.json();
 }
 
-export async function deleteProduct(id: number): Promise<void> {
+export async function deleteProduct(id: string): Promise<void> {
   const res = await fetch(`${API_URL}/${id}`, {
     method: "DELETE",
   });

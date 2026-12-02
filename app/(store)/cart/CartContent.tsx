@@ -17,7 +17,7 @@ function CartContent() {
   // Product IDs
   const cartProductIds = cartItems
     .map((item) => item.id)
-    .sort((a, b) => a - b)
+    .sort((a, b) => a.localeCompare(b))
     .join(",");
 
   // Products states
@@ -40,7 +40,7 @@ function CartContent() {
         setIsLoading(true);
         setError(null);
 
-        const productIds = cartProductIds.split(",").map(Number);
+        const productIds = cartProductIds.split(",");
 
         const productsData = await Promise.all(
           productIds.map((id) => getProductById(id)),

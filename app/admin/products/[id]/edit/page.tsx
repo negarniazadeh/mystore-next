@@ -14,13 +14,11 @@ interface EditProductPageProps {
 async function EditProductContent({ params }: EditProductPageProps) {
   const { id } = await params;
 
-  const productId = Number(id);
-
-  if (!Number.isInteger(productId) || productId <= 0) {
+  if (!id.trim()) {
     notFound();
   }
 
-  const product = await getProductById(productId);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();

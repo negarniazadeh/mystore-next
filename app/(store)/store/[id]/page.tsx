@@ -1,9 +1,8 @@
 import Container from "@/components/Container";
+import ProductGallery from "@/components/ProductGallery";
 import { getProductById } from "@/services/productApi";
-import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import AddToCart from "@/components/AddToCart";
 import { Suspense } from "react";
 
@@ -12,19 +11,15 @@ interface Props {
 }
 
 async function ProductContent({ id }: { id: string }) {
-  const productId = Number(id);
-
-  if (!Number.isSafeInteger(productId) || productId <= 0) {
+  if (!id.trim()) {
     notFound();
   }
 
-  const product = await getProductById(productId);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();
   }
-
-  const primaryImage = getPrimaryImage(product.images);
 
   return (
     <Container>
@@ -38,23 +33,12 @@ async function ProductContent({ id }: { id: string }) {
         </Link>
 
         <div className="mx-auto grid w-[85%] grid-cols-[1fr_2fr] items-center gap-8 rounded-3xl border border-cream-border bg-warm-white p-6 shadow-sm">
-          {/* Product Image */}
-          <div className="flex h-75 items-center justify-center overflow-hidden rounded-2xl p-5">
-            {primaryImage ? (
-              <Image
-                src={primaryImage}
-                alt={product.title}
-                width={400}
-                height={400}
-                priority
-                className="h-full w-full object-contain"
-              />
-            ) : (
-              <p className="text-sm text-muted-brown">
-                تصویری برای این محصول وجود ندارد.
-              </p>
-            )}
-          </div>
+          {/* Product Gallery */}
+          <ProductGallery
+            key={product.id}
+            images={product.images}
+            productTitle={product.title}
+          />
 
           {/* Product Details */}
           <div className="flex flex-col justify-center py-3 text-right">
@@ -76,6 +60,7 @@ async function ProductContent({ id }: { id: string }) {
 
               <p className="text-xl font-extrabold text-orange">
                 {product.price.toLocaleString("fa-IR")}
+
                 <span className="mr-2 text-sm font-medium text-muted-brown">
                   تومان
                 </span>
