@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Suspense } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import Cookies from "js-cookie";
 
 import {
   LayoutDashboard,
@@ -88,6 +89,16 @@ function SidebarNavigation() {
 }
 
 function AdminSidebar() {
+  const router = useRouter();
+
+  function handleLogout() {
+    Cookies.remove("auth-token", {
+      path: "/",
+    });
+
+    router.replace("/store");
+    router.refresh();
+  }
   return (
     <Sidebar
       side="right"
@@ -137,6 +148,7 @@ function AdminSidebar() {
 
           <SidebarMenuItem>
             <SidebarMenuButton
+              onClick={handleLogout}
               tooltip="خروج از حساب"
               className="h-11 text-destructive hover:text-destructive"
             >

@@ -68,7 +68,7 @@ function NavbarContent() {
 
           {/* Account */}
           <Link
-            href="/admin/products"
+            href="/login"
             type="button"
             aria-label="حساب کاربری"
             className="transition-colors hover:text-orange"
