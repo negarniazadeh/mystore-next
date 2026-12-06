@@ -6,7 +6,11 @@ interface StoreLayoutProps {
 }
 
 function StoreLayout({ children }: StoreLayoutProps) {
-  return <Layout>{children}</Layout>;
+  return (
+    <div className="store-theme min-h-screen">
+      <Layout>{children}</Layout>
+    </div>
+  );
 }
 
 export default StoreLayout;

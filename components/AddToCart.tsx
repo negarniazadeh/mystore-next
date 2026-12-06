@@ -1,4 +1,5 @@
 "use client";
+
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 
 type AddTocartProps = {
@@ -8,14 +9,16 @@ type AddTocartProps = {
 function AddToCart({ productId }: AddTocartProps) {
   const { cartItems, addToCart, removeFromCart, clearCart } =
     useShoppingCartContext();
+
   const currentitem = cartItems.find((item) => item.id === productId);
+
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="flex items-center gap-4 rounded-full border border-cream-border bg-white px-3 py-2">
+      <div className="flex items-center gap-4 rounded-full border border-cream-border bg-warm-white px-3 py-2">
         <button
           type="button"
           onClick={() => addToCart(productId)}
-          className=" cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white"
           aria-label="افزایش تعداد"
         >
           +
@@ -29,7 +32,7 @@ function AddToCart({ productId }: AddTocartProps) {
           type="button"
           onClick={() => removeFromCart(productId)}
           disabled={!currentitem}
-          className=" cursor-pointer flex h-8 w-8 items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="کاهش تعداد"
         >
           −
@@ -40,7 +43,7 @@ function AddToCart({ productId }: AddTocartProps) {
         <button
           type="button"
           onClick={() => clearCart(productId)}
-          className=" cursor-pointer flex h-11 items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 text-xs font-semibold text-red-500 transition-colors hover:bg-red-500 hover:text-white"
+          className="flex h-11 cursor-pointer items-center gap-2 rounded-full border border-red-300 bg-red-50 px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500 hover:text-white dark:border-red-900 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
           aria-label="حذف محصول از سبد خرید"
         >
           <svg

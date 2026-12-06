@@ -9,16 +9,33 @@
   --radius: 0.75rem;
 }
 
-/* Custom project colors */
-@theme {
-  --color-cream: #f8f3ea;
-  --color-caramel: #b99b74;
-  --color-brown: #39291d;
-  --color-orange: #ed7d18;
-  --color-warm-white: #fffdf8;
-  --color-muted-brown: #9b8875;
-  --color-orange-dark: #d96c0d;
-  --color-cream-border: #eee5d9;
+/* Store theme - Light */
+.store-theme {
+  --store-cream: #f8f3ea;
+  --store-caramel: #b99b74;
+  --store-brown: #39291d;
+  --store-orange: #ed7d18;
+  --store-warm-white: #fffdf8;
+  --store-muted-brown: #9b8875;
+  --store-orange-dark: #d96c0d;
+  --store-cream-border: #eee5d9;
+  --store-login-panel: #e3d4c0;
+  --store-login-panel-icon: rgba(255, 255, 255, 0.7);
+}
+
+/* Store theme - Dark */
+.dark .store-theme {
+  --store-cream: #30251d;
+  --store-caramel: #c5a77f;
+  --store-brown: #f4e9d9;
+  --store-orange: #ed7d18;
+  --store-warm-white: #3d3026;
+  --store-muted-brown: #c5b29e;
+  --store-orange-dark: #f28b32;
+  --store-cream-border: #594638;
+
+  --store-login-panel: #49382b;
+  --store-login-panel-icon: rgba(255, 255, 255, 0.08);
 }
 
 body {
@@ -73,6 +90,16 @@ body {
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-cream: var(--store-cream);
+  --color-caramel: var(--store-caramel);
+  --color-brown: var(--store-brown);
+  --color-orange: var(--store-orange);
+  --color-warm-white: var(--store-warm-white);
+  --color-muted-brown: var(--store-muted-brown);
+  --color-orange-dark: var(--store-orange-dark);
+  --color-cream-border: var(--store-cream-border);
+  --color-login-panel: var(--store-login-panel);
+  --color-login-panel-icon: var(--store-login-panel-icon);
 }
 
 /* Admin dashboard theme */
@@ -123,7 +150,7 @@ body {
 }
 
 /* Admin dark mode */
-.admin-theme.dark {
+.dark .admin-theme {
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
 

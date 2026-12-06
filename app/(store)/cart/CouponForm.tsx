@@ -40,7 +40,7 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
   }
 
   return (
-    <div className="my-6 rounded-2xl border border-cream-border bg-[#FAF6F0] p-4">
+    <div className="my-6 rounded-2xl border border-cream-border bg-cream p-4">
       <div className="mb-4">
         <h3 className="mb-1 font-extrabold text-brown">کد تخفیف دارید؟</h3>
 
@@ -60,14 +60,14 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
           }}
           placeholder="کد تخفیف..."
           disabled={isChecking}
-          className="min-w-0 flex-1 rounded-xl border border-cream-border bg-white px-3 py-3 text-sm text-brown outline-none transition-all placeholder:text-muted-brown/70 focus:border-orange focus:ring-2 focus:ring-orange/20 disabled:opacity-60"
+          className="min-w-0 flex-1 rounded-xl border border-cream-border bg-warm-white px-3 py-3 text-sm text-brown outline-none transition-all placeholder:text-muted-brown/70 focus:border-orange focus:ring-2 focus:ring-orange/20 disabled:opacity-60"
         />
 
         <button
           type="button"
           onClick={handleApplyDiscount}
           disabled={isChecking}
-          className="shrink-0 rounded-xl bg-orange px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-caramel disabled:cursor-not-allowed disabled:opacity-60"
+          className="shrink-0 rounded-xl border border-orange bg-orange px-4 py-3 text-sm font-bold text-white transition-colors hover:border-orange-dark hover:bg-orange-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isChecking ? "بررسی..." : "اعمال"}
         </button>
@@ -76,7 +76,9 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
       {couponMessage && (
         <p
           className={`mt-3 text-xs font-semibold ${
-            isSuccess ? "text-green-700" : "text-red-600"
+            isSuccess
+              ? "text-green-600 dark:text-green-400"
+              : "text-red-600 dark:text-red-400"
           }`}
         >
           {couponMessage}

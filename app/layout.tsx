@@ -4,8 +4,9 @@ import ShoppingCartContextProvider from "@/contex/ShoppingCartContext";
 import localFont from "next/font/local";
 import { Geist } from "next/font/google";
 import { cn } from "@/lib/utils";
+import ThemeProvider from "@/components/providers/ThemeProvider";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "My Store",
@@ -53,9 +54,16 @@ const iranYekan = localFont({
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fa" dir="rtl" className={cn("font-sans", geist.variable)}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={cn("font-sans", geist.variable)}
+      suppressHydrationWarning
+    >
       <body className={`${dana.variable} ${iranYekan.variable}`}>
-        <ShoppingCartContextProvider>{children}</ShoppingCartContextProvider>
+        <ThemeProvider>
+          <ShoppingCartContextProvider>{children}</ShoppingCartContextProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

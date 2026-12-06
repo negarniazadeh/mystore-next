@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
+import ThemeToggle from "../ThemeToggle";
 
 function AdminHeader() {
   const { open, toggleSidebar } = useSidebar();
@@ -31,16 +32,7 @@ function AdminHeader() {
 
       {/* Left Section */}
       <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="اعلان‌ها"
-          className="relative"
-        >
-          <Bell className="size-5" />
-          <span className="absolute right-2 top-2 size-2 rounded-full bg-destructive" />
-        </Button>
-
+        <ThemeToggle />
         <div className="flex items-center gap-2">
           <Avatar>
             <AvatarFallback>

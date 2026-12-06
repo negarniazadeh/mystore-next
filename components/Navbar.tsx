@@ -6,6 +6,7 @@ import { ShoppingBag, Heart, UserRound } from "lucide-react";
 
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 import { Suspense } from "react";
+import ThemeToggle from "./ThemeToggle";
 
 function NavbarContent() {
   const pathname = usePathname();
@@ -57,14 +58,7 @@ function NavbarContent() {
 
         {/* Action Icons */}
         <div className="flex items-center gap-5 text-brown">
-          {/* Wishlist */}
-          <button
-            type="button"
-            aria-label="علاقه‌مندی‌ها"
-            className="transition-colors hover:text-orange"
-          >
-            <Heart size={21} strokeWidth={1.7} />
-          </button>
+          <ThemeToggle />
 
           {/* Account */}
           <Link
