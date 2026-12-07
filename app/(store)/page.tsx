@@ -1,54 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
 
-async function HomePage() {
+function HomePage() {
   return (
-    <section className="mx-auto grid min-h-[75vh] w-full grid-cols-2 items-center gap-4 px-7">
-      {/* Hero Content */}
-      <div className="flex w-full flex-col items-start justify-center">
-        <span className="mb-4 text-sm font-bold tracking-wide text-orange">
-          دنیای تکنولوژی، یک انتخاب هوشمندانه
-        </span>
-
-        <h1 className="mb-4 w-full text-[52px] font-extrabold leading-normal tracking-tight text-brown">
-          تجربه‌ای متفاوت
-          <br />
-          از دنیای
-          <span className="block text-orange">تکنولوژی و نوآوری</span>
-        </h1>
-
-        <p className="mb-6 w-full text-base leading-9 text-muted-brown">
-          جدیدترین محصولات دیجیتال را با کیفیتی عالی تجربه کنید. انتخاب‌های
-          هوشمندانه برای زندگی مدرن، فقط چند قدم با شما فاصله دارند.
-        </p>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/store"
-            className="rounded-full bg-orange px-8 py-4 text-sm font-bold text-white shadow-lg shadow-orange/20 transition-all duration-300 hover:-translate-y-1 hover:bg-caramel hover:shadow-xl"
-          >
-            مشاهده محصولات
-          </Link>
-
-          <Link
-            href="/store"
-            className="rounded-full border border-cream-border px-8 py-4 text-sm font-bold text-brown transition-all duration-300 hover:-translate-y-1 hover:bg-cream"
-          >
-            فروشگاه ما
-          </Link>
-        </div>
-      </div>
-
-      {/* Hero Image */}
-      <div className="relative mx-auto h-105 w-[85%] overflow-hidden rounded-4xl">
+    <section className="relative isolate flex min-h-svh w-full items-center justify-center overflow-hidden bg-[#39291d]">
+      {/* Background Image */}
+      <div className="absolute inset-0">
         <Image
-          src="/images/p1.png"
+          src="/images/hero-products.png"
           alt="محصولات دیجیتال فروشگاه"
           fill
           priority
-          sizes="45vw"
-          className="object-contain drop-shadow-[0_20px_25px_rgba(80,50,30,0.10)]"
+          sizes="100vw"
+          className="object-cover object-[58%_center] md:object-center"
         />
+      </div>
+
+      {/* Dark Overlay */}
+      <div className="absolute inset-0 bg-black/30 dark:bg-black/40" />
+
+      {/* Bottom Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-black/15 dark:from-black/65 dark:via-black/20 dark:to-black/30" />
+
+      {/* Hero Content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-center px-5 pt-32 pb-12 text-center md:items-start md:px-10 md:pt-28 md:pb-16 md:text-right">
+        <div className="w-full md:max-w-[560px]">
+          <span className="mb-4 block text-xs font-bold tracking-wide text-[#f4e9d9] sm:text-sm">
+            دنیای تکنولوژی، یک انتخاب هوشمندانه
+          </span>
+
+          <h1 className="mb-5 text-[clamp(2rem,5vw,4.25rem)] leading-[1.4] font-extrabold tracking-tight text-[#fffdf8]">
+            تجربه‌ای متفاوت
+            <br className="hidden md:block" />
+            از دنیای
+            <span className="block text-orange">تکنولوژی و نوآوری</span>
+          </h1>
+
+          <p className="mx-auto mb-7 max-w-[500px] text-[clamp(0.875rem,1.3vw,1.125rem)] leading-8 text-[#f4e9d9] md:mx-0 md:leading-9">
+            جدیدترین محصولات دیجیتال را با کیفیتی عالی تجربه کنید. انتخاب‌های
+            هوشمندانه برای زندگی مدرن، فقط چند قدم با شما فاصله دارند.
+          </p>
+
+          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center md:justify-start">
+            <Link
+              href="/store"
+              className="rounded-full bg-orange px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-black/20 transition-all duration-300 hover:-translate-y-1 hover:bg-orange-dark md:py-4"
+            >
+              مشاهده محصولات
+            </Link>
+
+            <Link
+              href="/store"
+              className="rounded-full border border-white/60 bg-white/10 px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white/20 md:py-4"
+            >
+              فروشگاه ما
+            </Link>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -207,7 +207,8 @@ function CartContent() {
           </span>
         </div>
 
-        <div className="grid grid-cols-[2fr_1fr] items-start gap-8">
+        <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[2fr_1fr] lg:gap-8">
+          {" "}
           {/* Cart Products */}
           <div className="space-y-6">
             {validCartProducts.map((product) => {
@@ -216,10 +217,10 @@ function CartContent() {
               return (
                 <div
                   key={product.id}
-                  className="grid grid-cols-[1fr_2fr] items-center gap-6 overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-5 shadow-sm"
+                  className="grid grid-cols-1 items-center gap-4 overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-4 shadow-sm md:grid-cols-[1fr_2fr] md:gap-6 md:p-5"
                 >
                   {/* Product Image */}
-                  <div className="flex h-52 items-center justify-center overflow-hidden rounded-2xl p-4">
+                  <div className="flex h-44 items-center justify-center overflow-hidden rounded-2xl p-4 md:h-52">
                     {primaryImage ? (
                       <Image
                         src={primaryImage}
@@ -273,7 +274,7 @@ function CartContent() {
                     </div>
 
                     {/* Total Price */}
-                    <div className="mt-5 flex items-center justify-between border-t border-cream-border pt-5">
+                    <div className="mt-5 flex flex-col gap-4 border-t border-cream-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <p className="mb-1 text-xs text-muted-brown">
                           قیمت نهایی
@@ -296,7 +297,6 @@ function CartContent() {
               );
             })}
           </div>
-
           {/* Order Summary */}
           <div className="sticky top-6 rounded-3xl border border-cream-border bg-warm-white p-6 shadow-sm">
             <h2 className="mb-6 text-xl font-extrabold text-brown">

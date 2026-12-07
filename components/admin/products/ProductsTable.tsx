@@ -24,22 +24,27 @@ interface ProductsTableProps {
 function ProductsTable({ products }: ProductsTableProps) {
   return (
     <div className="overflow-hidden rounded-xl border bg-card text-card-foreground">
-      <div className="border-b p-5">
+      <div className="border-b p-4 sm:p-5">
         <h3 className="font-bold">لیست محصولات</h3>
+
         <p className="mt-1 text-sm text-muted-foreground">
           محصولات ثبت‌شده در فروشگاه
         </p>
       </div>
 
-      <div className="overflow-x-auto">
-        <Table>
+      <div className="w-full overflow-x-auto">
+        <Table className="min-w-[700px]">
           <TableHeader>
             <TableRow className="bg-muted hover:bg-muted">
-              <TableHead className="text-right">محصول</TableHead>
-              <TableHead className="text-right">شناسه</TableHead>
-              <TableHead className="text-right">قیمت</TableHead>
-              <TableHead className="text-right">وضعیت</TableHead>
-              <TableHead className="text-right">عملیات</TableHead>
+              <TableHead className="w-[260px] text-right">محصول</TableHead>
+
+              <TableHead className="w-[150px] text-right">شناسه</TableHead>
+
+              <TableHead className="w-[150px] text-right">قیمت</TableHead>
+
+              <TableHead className="w-[110px] text-right">وضعیت</TableHead>
+
+              <TableHead className="w-[120px] text-right">عملیات</TableHead>
             </TableRow>
           </TableHeader>
 
@@ -57,23 +62,25 @@ function ProductsTable({ products }: ProductsTableProps) {
                           alt={product.title}
                           width={56}
                           height={56}
-                          className="rounded-lg object-cover"
+                          className="size-14 shrink-0 rounded-lg object-cover"
                         />
                       ) : (
-                        <div className="flex h-14 w-14 items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground">
+                        <div className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-muted text-xs text-muted-foreground">
                           بدون تصویر
                         </div>
                       )}
 
-                      <span className="font-medium">{product.title}</span>
+                      <span className="max-w-[180px] truncate font-medium">
+                        {product.title}
+                      </span>
                     </div>
                   </TableCell>
 
-                  <TableCell className="text-muted-foreground">
+                  <TableCell className="whitespace-nowrap text-muted-foreground">
                     {product.id}
                   </TableCell>
 
-                  <TableCell className="font-medium">
+                  <TableCell className="whitespace-nowrap font-medium">
                     {product.price.toLocaleString("fa-IR")} تومان
                   </TableCell>
 
@@ -82,12 +89,12 @@ function ProductsTable({ products }: ProductsTableProps) {
                   </TableCell>
 
                   <TableCell>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
                       <Link
                         href={`/admin/products/${product.id}/edit`}
                         aria-label={`ویرایش ${product.title}`}
                         title="ویرایش محصول"
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-orange/10 hover:text-orange"
+                        className="flex size-9 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-orange/10 hover:text-orange"
                       >
                         <Pencil size={16} />
                       </Link>

@@ -50,16 +50,17 @@ function ProductsLoading() {
 async function AdminPage({ searchParams }: AdminPageProps) {
   return (
     <div>
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-6 flex flex-col items-start gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold">مدیریت محصولات</h2>
+          <h2 className="text-xl font-bold sm:text-2xl">مدیریت محصولات</h2>
+
           <p className="mt-2 text-sm text-muted-foreground">
             محصولات فروشگاه خود را مدیریت کنید.
           </p>
         </div>
 
-        <Link href="/admin/products/new">
-          <Button>افزودن محصول</Button>
+        <Link href="/admin/products/new" className="w-full sm:w-auto">
+          <Button className="w-full sm:w-auto">افزودن محصول</Button>
         </Link>
       </div>
 

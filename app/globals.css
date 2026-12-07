@@ -21,6 +21,11 @@
   --store-cream-border: #eee5d9;
   --store-login-panel: #e3d4c0;
   --store-login-panel-icon: rgba(255, 255, 255, 0.7);
+
+  --store-hero-bg: #e8d2ba;
+  --store-hero-text: #39291d;
+  --store-hero-muted: #594638;
+  --store-hero-accent: #ed7d18;
 }
 
 /* Store theme - Dark */
@@ -36,6 +41,10 @@
 
   --store-login-panel: #49382b;
   --store-login-panel-icon: rgba(255, 255, 255, 0.08);
+  --store-hero-bg: #30251d;
+  --store-hero-text: #f4e9d9;
+  --store-hero-muted: #c5b29e;
+  --store-hero-accent: #ed7d18;
 }
 
 body {
@@ -192,6 +201,26 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--store-hero-bg) 65%, transparent) 55%,
+    var(--store-hero-bg) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-overlay {
+    background: linear-gradient(
+      to left,
+      var(--store-hero-bg) 0%,
+      color-mix(in srgb, var(--store-hero-bg) 88%, transparent) 48%,
+      transparent 100%
+    );
+  }
 }
 
 /* Admin base styles */

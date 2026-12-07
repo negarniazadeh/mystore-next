@@ -1,9 +1,13 @@
 import AddToCart from "./AddToCart";
 
-function CartItem() {
+interface CartItemProps {
+  productId: string;
+}
+
+function CartItem({ productId }: CartItemProps) {
   return (
     <div>
-      <AddToCart />
+      <AddToCart productId={productId} />
     </div>
   );
 }

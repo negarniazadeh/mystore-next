@@ -25,7 +25,7 @@ function ThemeToggle() {
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "فعال کردن حالت روشن" : "فعال کردن حالت تاریک"}
       title={isDark ? "حالت روشن" : "حالت تاریک"}
-      className="flex size-10 items-center justify-center rounded-full border border-cream-border text-brown transition-colors hover:bg-cream"
+      className="flex size-10 items-center justify-center rounded-full border border-cream-border text-brown cursor-pointer transition-colors  hover:bg-cream"
     >
       {isDark ? <Sun size={20} /> : <Moon size={20} />}
     </button>

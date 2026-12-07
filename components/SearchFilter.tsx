@@ -4,7 +4,7 @@ import PriceInput from "./PriceInput";
 
 function SearchFilter() {
   return (
-    <aside className="flex h-full min-h-107.5 w-full flex-col rounded-2xl border border-cream-border bg-warm-white p-5 shadow-sm">
+    <aside className="flex w-full flex-col self-stretch rounded-2xl border border-cream-border bg-warm-white p-5 shadow-sm">
       {/* Header */}
       <div className="mb-6 flex items-center gap-2 border-b border-cream-border pb-4">
         <SlidersHorizontal className="h-5 w-5 text-orange" />

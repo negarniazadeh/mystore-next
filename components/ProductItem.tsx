@@ -1,14 +1,9 @@
 import { getPrimaryImage } from "@/helpers/getPrimaryImage";
-import { IProductImage } from "@/services/productApi";
+import type { IProduct } from "@/services/productApi";
 import Image from "next/image";
 import Link from "next/link";
 
-interface IProductItemProps {
-  id: number;
-  title: string;
-  price: number;
-  images: IProductImage[];
-}
+type IProductItemProps = Pick<IProduct, "id" | "title" | "price" | "images">;
 
 function ProductItem({ id, images, title, price }: IProductItemProps) {
   const primaryImage = getPrimaryImage(images);
@@ -16,14 +11,14 @@ function ProductItem({ id, images, title, price }: IProductItemProps) {
   return (
     <div className="group overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <Link href={`/store/${id}`} className="block overflow-hidden rounded-2xl">
-        <div className="h-80 w-full bg-warm-white">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-warm-white">
           {primaryImage ? (
             <Image
               src={primaryImage}
               alt={title}
-              width={400}
-              height={300}
-              className=" h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              fill
+              sizes="(max-width: 639px) 100vw, (max-width: 1279px) 50vw, (max-width: 1535px) 33vw, 25vw"
+              className="object-contain p-3 transition-transform duration-500 group-hover:scale-105"
             />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-muted-brown">
@@ -41,7 +36,7 @@ function ProductItem({ id, images, title, price }: IProductItemProps) {
         <div className="flex items-center justify-between gap-2">
           <Link
             href={`/store/${id}`}
-            className=" cursor-pointer shrink-0 rounded-full bg-orange px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-dark"
+            className="shrink-0 rounded-full bg-orange px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-dark"
           >
             مشاهده جزئیات
           </Link>

@@ -1,39 +1,46 @@
 "use client";
 
-import { Bell, UserRound } from "lucide-react";
+import { UserRound, PanelRightClose, PanelRightOpen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { useSidebar } from "@/components/ui/sidebar";
+
 import ThemeToggle from "../ThemeToggle";
 
 function AdminHeader() {
-  const { open, toggleSidebar } = useSidebar();
+  const { open, openMobile, isMobile, toggleSidebar } = useSidebar();
+
+  const isSidebarOpen = isMobile ? openMobile : open;
+
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b bg-background px-4 sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b bg-background px-3 sm:px-6">
       {/* Right Section */}
-      <div className="flex min-w-0 items-center gap-3">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <Button
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          aria-label={open ? "بستن منو" : "باز کردن منو"}
+          aria-label={isSidebarOpen ? "بستن منو" : "باز کردن منو"}
+          className="shrink-0"
         >
-          {open ? (
+          {isSidebarOpen ? (
             <PanelRightClose className="size-5" />
           ) : (
             <PanelRightOpen className="size-5" />
           )}
         </Button>
 
-        <h1 className="truncate text-base font-semibold">پنل مدیریت</h1>
+        <h1 className="truncate text-sm font-semibold sm:text-base">
+          پنل مدیریت
+        </h1>
       </div>
 
       {/* Left Section */}
-      <div className="flex shrink-0 items-center gap-3 sm:gap-5">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-5">
         <ThemeToggle />
-        <div className="flex items-center gap-2">
+
+        <div className="flex shrink-0 items-center gap-2">
           <Avatar>
             <AvatarFallback>
               <UserRound className="size-5" />

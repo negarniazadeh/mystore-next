@@ -4,8 +4,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
-
 import {
+  X,
   LayoutDashboard,
   Package,
   ShoppingCart,
@@ -14,6 +14,9 @@ import {
   Store,
   LogOut,
 } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { SheetClose } from "@/components/ui/sheet";
 
 import {
   Sidebar,
@@ -27,6 +30,7 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarSeparator,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 const menuItems = [
@@ -90,6 +94,7 @@ function SidebarNavigation() {
 
 function AdminSidebar() {
   const router = useRouter();
+  const { isMobile } = useSidebar();
 
   function handleLogout() {
     Cookies.remove("auth-token", {
@@ -99,6 +104,7 @@ function AdminSidebar() {
     router.replace("/store");
     router.refresh();
   }
+
   return (
     <Sidebar
       side="right"
@@ -107,7 +113,7 @@ function AdminSidebar() {
       dir="rtl"
       className="border-l"
     >
-      <SidebarHeader className="h-20 justify-center px-4">
+      <SidebarHeader className="h-20 flex-row items-center justify-between px-4">
         <Link href="/admin" className="flex items-center gap-3 px-2">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground">
             <Store className="size-5" />
@@ -115,6 +121,21 @@ function AdminSidebar() {
 
           <span className="text-lg font-bold tracking-tight">MY STORE</span>
         </Link>
+
+        {isMobile && (
+          <SheetClose
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="shrink-0 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                aria-label="بستن منو"
+              />
+            }
+          >
+            <X className="size-5" />
+          </SheetClose>
+        )}
       </SidebarHeader>
 
       <SidebarSeparator />

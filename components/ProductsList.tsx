@@ -15,7 +15,7 @@ function ProductsList({ products }: ProductsListProps) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 group-data-[filter-open=true]/store-layout:md:grid-cols-1 group-data-[filter-open=true]/store-layout:lg:grid-cols-2">
       {products.map((product) => (
         <ProductItem key={product.id} {...product} />
       ))}

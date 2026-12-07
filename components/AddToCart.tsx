@@ -10,11 +10,12 @@ function AddToCart({ productId }: AddTocartProps) {
   const { cartItems, addToCart, removeFromCart, clearCart } =
     useShoppingCartContext();
 
-  const currentitem = cartItems.find((item) => item.id === productId);
+  const currentItem = cartItems.find((item) => item.id === productId);
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      <div className="flex items-center gap-4 rounded-full border border-cream-border bg-warm-white px-3 py-2">
+    <div className="flex w-full flex-col items-start gap-3 sm:w-auto sm:flex-row sm:items-center">
+      {/* Quantity Controls */}
+      <div className="flex w-fit shrink-0 items-center gap-4 rounded-full border border-cream-border bg-warm-white px-3 py-2">
         <button
           type="button"
           onClick={() => addToCart(productId)}
@@ -25,13 +26,13 @@ function AddToCart({ productId }: AddTocartProps) {
         </button>
 
         <span className="min-w-5 text-center text-sm font-bold text-brown">
-          {currentitem?.qty ?? 0}
+          {currentItem?.qty ?? 0}
         </span>
 
         <button
           type="button"
           onClick={() => removeFromCart(productId)}
-          disabled={!currentitem}
+          disabled={!currentItem}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
           aria-label="کاهش تعداد"
         >
@@ -39,11 +40,12 @@ function AddToCart({ productId }: AddTocartProps) {
         </button>
       </div>
 
-      {currentitem && (
+      {/* Remove Product */}
+      {currentItem && (
         <button
           type="button"
           onClick={() => clearCart(productId)}
-          className="flex h-11 cursor-pointer items-center gap-2 rounded-full border border-red-300 bg-red-50 px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500 hover:text-white dark:border-red-900 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
+          className="flex h-11 w-fit shrink-0 cursor-pointer flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-full border border-red-300 bg-red-50 px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500 hover:text-white dark:border-red-900 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
           aria-label="حذف محصول از سبد خرید"
         >
           <svg

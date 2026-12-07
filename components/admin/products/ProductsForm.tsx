@@ -23,7 +23,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
   const isEditMode = Boolean(initialData);
 
-  // اطلاعات محصول
   const [formData, setFormData] = useState<CreateProductInput>({
     title: initialData?.title ?? "",
     description: initialData?.description ?? "",
@@ -31,7 +30,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
     images: initialData?.images ?? [],
   });
 
-  // تصاویر آپلودشده در همین جلسه
   const uploadedImagesRef = useRef<IProductImage[]>([]);
 
   const [isLoading, setIsLoading] = useState(false);
@@ -40,7 +38,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState("");
 
-  // مدیریت تغییر فیلدهای متنی
   function handleChange(
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
@@ -52,11 +49,9 @@ function ProductsForm({ initialData }: ProductFormProps) {
     }));
   }
 
-  // انتخاب و آپلود تصاویر
   async function handleImageChange(e: ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
 
-    // امکان انتخاب دوباره همان فایل
     e.target.value = "";
 
     if (files.length === 0) return;
@@ -105,13 +100,11 @@ function ProductsForm({ initialData }: ProductFormProps) {
         }),
       );
 
-      // تصاویر موفق
       const uploadedImages = uploadResults.flatMap((result) =>
         result.status === "fulfilled" ? [result.value] : [],
       );
 
       if (uploadedImages.length > 0) {
-        // نگهداری تصاویر آپلودشده در همین جلسه
         uploadedImagesRef.current.push(...uploadedImages);
 
         setFormData((prev) => {
@@ -129,7 +122,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
         });
       }
 
-      // بررسی تصاویر ناموفق
       const failedResults = uploadResults.filter(
         (result) => result.status === "rejected",
       );
@@ -152,7 +144,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
     }
   }
 
-  // حذف تصویر از گالری فرم
   function handleRemoveImage(index: number) {
     setFormData((prev) => {
       const updatedImages = prev.images.filter(
@@ -171,7 +162,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
     });
   }
 
-  // انتخاب تصویر اصلی
   function handleSetPrimaryImage(index: number) {
     setFormData((prev) => ({
       ...prev,
@@ -182,7 +172,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
     }));
   }
 
-  // ثبت محصول و حذف تصاویر قدیمی از Cloudinary
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
@@ -204,7 +193,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
     let productSaved = false;
 
     try {
-      // مرحله اول: ذخیره محصول در JSON Server
       if (initialData) {
         await updateProduct(initialData.id, formData);
       } else {
@@ -213,20 +201,17 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
       productSaved = true;
 
-      // شناسه تصاویر باقی‌مانده در فرم
       const currentPublicIds = new Set(
         formData.images
           .map((image) => image.publicId)
           .filter((id): id is string => Boolean(id)),
       );
 
-      // ترکیب تصاویر اولیه و تصاویر آپلودشده در همین جلسه
       const allManagedImages = [
         ...(initialData?.images ?? []),
         ...uploadedImagesRef.current,
       ];
 
-      // پیدا کردن تصاویر حذف‌شده
       const removedPublicIds = [
         ...new Set(
           allManagedImages
@@ -238,9 +223,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
         ),
       ];
 
-      console.log("Images to delete:", removedPublicIds);
-
-      // مرحله دوم: حذف تصاویر از Cloudinary
       if (removedPublicIds.length > 0) {
         const response = await fetch("/api/upload", {
           method: "DELETE",
@@ -254,13 +236,10 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
         const result = await response.json();
 
-        console.log("Cloudinary delete response:", result);
-
         if (!response.ok) {
           throw new Error(result.message || "حذف تصاویر قدیمی ناموفق بود.");
         }
 
-        // بررسی نتیجه واقعی حذف
         const failedIds = removedPublicIds.filter(
           (id) => result.deleted?.[id] !== "deleted",
         );
@@ -270,7 +249,6 @@ function ProductsForm({ initialData }: ProductFormProps) {
         }
       }
 
-      // پایان موفقیت‌آمیز
       router.push("/admin/products");
       router.refresh();
     } catch (error) {
@@ -293,7 +271,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
       {/* عنوان محصول */}
       <div className="space-y-2">
         <label htmlFor="title" className="text-sm font-medium">
@@ -307,7 +285,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
           value={formData.title}
           onChange={handleChange}
           required
-          className="w-full rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
+          className="w-full min-w-0 rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
           placeholder="عنوان محصول را وارد کنید"
         />
       </div>
@@ -325,7 +303,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
           onChange={handleChange}
           required
           rows={5}
-          className="w-full resize-y rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
+          className="w-full min-w-0 resize-y rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
           placeholder="توضیحات محصول را وارد کنید"
         />
       </div>
@@ -361,10 +339,10 @@ function ProductsForm({ initialData }: ProductFormProps) {
             multiple
             onChange={handleImageChange}
             disabled={isUploadingImages}
-            className="block w-full cursor-pointer rounded-lg border bg-background p-3 text-sm file:ml-4 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-primary-foreground"
+            className="block w-full min-w-0 cursor-pointer rounded-lg border bg-background p-2 text-sm file:ml-2 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-primary-foreground sm:p-3 sm:file:ml-4 sm:file:px-4"
           />
 
-          <p className="text-xs text-muted-foreground">
+          <p className="text-xs leading-6 text-muted-foreground">
             فرمت‌های مجاز: JPG، PNG و WEBP. حداکثر حجم هر تصویر ۵ مگابایت است.
           </p>
         </div>
@@ -383,14 +361,17 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
         {/* پیش‌نمایش گالری */}
         {formData.images.length > 0 && (
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {formData.images.map((image, index) => (
-              <div key={image.publicId ?? image.url} className="space-y-2">
+              <div
+                key={image.publicId ?? image.url}
+                className="min-w-0 space-y-2"
+              >
                 <div className="relative overflow-hidden rounded-lg border bg-background">
                   <img
                     src={image.url}
                     alt={`تصویر محصول ${index + 1}`}
-                    className="h-36 w-full object-contain"
+                    className="h-40 w-full object-contain sm:h-36"
                   />
 
                   {image.isPrimary && (
@@ -400,7 +381,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   {!image.isPrimary && (
                     <button
                       type="button"
@@ -436,7 +417,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
       <button
         type="submit"
         disabled={isLoading || isUploadingImages}
-        className="rounded-lg bg-primary px-6 py-2.5 text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-lg bg-primary px-6 py-3 text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {isUploadingImages
           ? "در حال آپلود تصاویر..."

@@ -28,7 +28,6 @@ function StoreLayout({ children }: StoreLayoutProps) {
           }
           className="flex items-center gap-2 rounded-lg border border-cream-border px-3 py-2 text-sm font-semibold text-brown transition hover:bg-orange/10"
         >
-          {" "}
           <span aria-hidden="true">{isFilterOpen ? "−" : "+"}</span>
           <span>فیلتر محصولات</span>
         </button>
@@ -36,14 +35,15 @@ function StoreLayout({ children }: StoreLayoutProps) {
 
       {/* Products and Filter */}
       <div
-        className={`grid items-stretch gap-4 ${
+        data-filter-open={isFilterOpen}
+        className={`group/store-layout grid items-stretch gap-4 ${
           isFilterOpen
             ? "grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)]"
             : "grid-cols-1"
         }`}
       >
         {isFilterOpen && (
-          <div id="store-filter" className="h-full">
+          <div id="store-filter" className="self-stretch">
             <SearchFilter />
           </div>
         )}
