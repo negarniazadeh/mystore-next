@@ -1,1 +1,13 @@
-{}
+{
+  "Navbar": {
+    "home": "Home",
+    "store": "Store",
+    "account": "My Account",
+    "cart": "Shopping Cart",
+    "cartAria": "Shopping cart, {count} items",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchToEnglish": "Switch to English",
+    "switchToPersian": "Switch to Persian"
+  }
+}

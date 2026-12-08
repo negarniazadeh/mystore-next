@@ -1,1 +1,13 @@
-{}
+{
+  "Navbar": {
+    "home": "صفحه اصلی",
+    "store": "فروشگاه",
+    "account": "حساب کاربری",
+    "cart": "سبد خرید",
+    "cartAria": "سبد خرید، {count} محصول",
+    "openMenu": "باز کردن منو",
+    "closeMenu": "بستن منو",
+    "switchToEnglish": "تغییر زبان به انگلیسی",
+    "switchToPersian": "تغییر زبان به فارسی"
+  }
+}

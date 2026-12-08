@@ -1,26 +1,45 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { ShoppingBag, UserRound, Menu, X } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+
+import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 import ThemeToggle from "./ThemeToggle";
 
 function NavbarContent() {
   const pathname = usePathname();
+  const router = useRouter();
+  const locale = useLocale();
+  const searchParams = useSearchParams();
+
   const isHomePage = pathname === "/";
+  const t = useTranslations("Navbar");
 
   const { totalItemCart } = useShoppingCartContext();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const totalItems = totalItemCart();
 
+  const nextLocale = locale === "fa" ? "en" : "fa";
+
   const navLinks = [
-    { id: 1, href: "/", title: "صفحه اصلی" },
-    { id: 2, href: "/store", title: "فروشگاه" },
+    { id: 1, href: "/", title: t("home") },
+    { id: 2, href: "/store", title: t("store") },
   ];
+
+  const handleLanguageChange = () => {
+    const queryString = searchParams.toString();
+
+    const currentUrl = queryString ? `${pathname}?${queryString}` : pathname;
+
+    router.replace(currentUrl, { locale: nextLocale });
+
+    setIsMenuOpen(false);
+  };
 
   return (
     <nav
@@ -35,7 +54,7 @@ function NavbarContent() {
         <div className="flex flex-1 justify-start md:hidden">
           <button
             type="button"
-            aria-label={isMenuOpen ? "بستن منو" : "باز کردن منو"}
+            aria-label={isMenuOpen ? t("closeMenu") : t("openMenu")}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -105,10 +124,23 @@ function NavbarContent() {
         >
           <ThemeToggle />
 
+          {/* Language Switcher */}
+          <button
+            type="button"
+            onClick={handleLanguageChange}
+            aria-label={t(
+              locale === "fa" ? "switchToEnglish" : "switchToPersian",
+            )}
+            title={t(locale === "fa" ? "switchToEnglish" : "switchToPersian")}
+            className="flex size-9 items-center justify-center rounded-full border border-current/20 text-xs font-extrabold transition-colors hover:border-orange hover:text-orange"
+          >
+            {nextLocale === "en" ? "EN" : "فا"}
+          </button>
+
           {/* Account - Desktop */}
           <Link
             href="/login"
-            aria-label="حساب کاربری"
+            aria-label={t("account")}
             className="hidden transition-colors hover:text-orange md:block"
           >
             <UserRound size={21} strokeWidth={1.7} />
@@ -117,7 +149,7 @@ function NavbarContent() {
           {/* Shopping Cart */}
           <Link
             href="/cart"
-            aria-label={`سبد خرید، ${totalItems} محصول`}
+            aria-label={t("cartAria", { count: totalItems })}
             className={`relative flex size-10 items-center justify-center rounded-full transition-all duration-300 md:size-11 ${
               pathname === "/cart"
                 ? "bg-orange text-white"
@@ -181,8 +213,26 @@ function NavbarContent() {
               }`}
             >
               <UserRound size={19} />
-              حساب کاربری
+              {t("account")}
             </Link>
+
+            {/* Language Switcher - Mobile */}
+            <button
+              type="button"
+              onClick={handleLanguageChange}
+              className={`flex items-center justify-between rounded-lg px-4 py-3 text-sm font-bold transition-colors ${
+                isHomePage
+                  ? "text-white hover:bg-white/10 hover:text-orange"
+                  : "text-brown hover:bg-cream hover:text-orange"
+              }`}
+            >
+              <span>
+                {t(locale === "fa" ? "switchToEnglish" : "switchToPersian")}
+              </span>
+              <span className="flex items-center justify-center ">
+                {nextLocale === "en" ? "EN" : "فا"}
+              </span>
+            </button>
           </div>
         </div>
       )}
