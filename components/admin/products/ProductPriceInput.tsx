@@ -1,6 +1,7 @@
 "use client";
 
 import { formatPrice } from "@/helpers/formatPrice";
+import { useTranslations } from "next-intl";
 
 interface ProductPriceInputProps {
   id: string;
@@ -19,6 +20,8 @@ function ProductPriceInput({
   onChange,
   placeholder,
 }: ProductPriceInputProps) {
+  const tCommon = useTranslations("Common");
+
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const rawValue = e.target.value.replace(/,/g, "");
 
@@ -46,11 +49,11 @@ function ProductPriceInput({
           onChange={handleChange}
           placeholder={placeholder}
           required
-          className="w-full rounded-lg border bg-background px-3 py-2 pl-14 text-right outline-none focus:ring-2 focus:ring-ring"
+          className="w-full rounded-lg border bg-background px-3 py-2 pe-14 text-start outline-none focus:ring-2 focus:ring-ring"
         />
 
-        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
-          تومان
+        <span className="absolute end-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
+          {tCommon("currency")}
         </span>
       </div>
     </div>

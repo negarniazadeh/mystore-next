@@ -9,14 +9,10 @@ const handleI18nRouting = createMiddleware(routing);
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
 
-  // Detect the active locale from the URL
+  // All locales share unprefixed URLs. Strip an optional legacy locale
+  // prefix only to make sure old prefixed admin URLs stay protected.
   const firstSegment = pathname.split("/")[1];
 
-  const locale =
-    routing.locales.find((item) => item === firstSegment) ??
-    routing.defaultLocale;
-
-  // Remove locale prefix to check the actual route
   const pathnameWithoutLocale = routing.locales.includes(
     firstSegment as (typeof routing.locales)[number],
   )
@@ -33,10 +29,8 @@ export function proxy(request: NextRequest) {
     const token = request.cookies.get("auth-token")?.value;
 
     if (!isValidMockToken(token)) {
-      const loginPath =
-        locale === routing.defaultLocale ? "/login" : `/${locale}/login`;
-
-      return NextResponse.redirect(new URL(loginPath, request.url));
+      // The login route is unprefixed for every locale.
+      return NextResponse.redirect(new URL("/login", request.url));
     }
   }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 
 type AddTocartProps = {
@@ -7,6 +8,8 @@ type AddTocartProps = {
 };
 
 function AddToCart({ productId }: AddTocartProps) {
+  const t = useTranslations("Cart");
+  const format = useFormatter();
   const { cartItems, addToCart, removeFromCart, clearCart } =
     useShoppingCartContext();
 
@@ -20,13 +23,13 @@ function AddToCart({ productId }: AddTocartProps) {
           type="button"
           onClick={() => addToCart(productId)}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white"
-          aria-label="افزایش تعداد"
+          aria-label={t("increaseQuantity")}
         >
           +
         </button>
 
         <span className="min-w-5 text-center text-sm font-bold text-brown">
-          {currentItem?.qty ?? 0}
+          {format.number(currentItem?.qty ?? 0)}
         </span>
 
         <button
@@ -34,7 +37,7 @@ function AddToCart({ productId }: AddTocartProps) {
           onClick={() => removeFromCart(productId)}
           disabled={!currentItem}
           className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-cream text-lg font-bold text-brown transition-colors hover:bg-caramel hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label="کاهش تعداد"
+          aria-label={t("decreaseQuantity")}
         >
           −
         </button>
@@ -46,7 +49,7 @@ function AddToCart({ productId }: AddTocartProps) {
           type="button"
           onClick={() => clearCart(productId)}
           className="flex h-11 w-fit shrink-0 cursor-pointer flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-full border border-red-300 bg-red-50 px-4 text-xs font-semibold text-red-600 transition-colors hover:bg-red-500 hover:text-white dark:border-red-900 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-600 dark:hover:text-white"
-          aria-label="حذف محصول از سبد خرید"
+          aria-label={t("removeProductAria")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +68,7 @@ function AddToCart({ productId }: AddTocartProps) {
             <path d="M10 11v5" />
             <path d="M14 11v5" />
           </svg>
-          حذف محصول
+          {t("removeProduct")}
         </button>
       )}
     </div>

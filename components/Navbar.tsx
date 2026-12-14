@@ -1,20 +1,20 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { ShoppingBag, UserRound, Menu, X } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import Cookies from "js-cookie";
 
-import { Link, usePathname, useRouter } from "@/i18n/navigation";
+import { Link, usePathname } from "@/i18n/navigation";
+import { LOCALE_COOKIE_NAME } from "@/i18n/routing";
 
 import { useShoppingCartContext } from "@/contex/ShoppingCartContext";
 import ThemeToggle from "./ThemeToggle";
 
 function NavbarContent() {
   const pathname = usePathname();
-  const router = useRouter();
   const locale = useLocale();
-  const searchParams = useSearchParams();
+  const format = useFormatter();
 
   const isHomePage = pathname === "/";
   const t = useTranslations("Navbar");
@@ -32,13 +32,18 @@ function NavbarContent() {
   ];
 
   const handleLanguageChange = () => {
-    const queryString = searchParams.toString();
-
-    const currentUrl = queryString ? `${pathname}?${queryString}` : pathname;
-
-    router.replace(currentUrl, { locale: nextLocale });
+    // The locale cookie is the source of truth for prefixless routing.
+    // A full reload clears the URL-keyed router cache so every route
+    // renders in the newly selected language without changing the URL.
+    Cookies.set(LOCALE_COOKIE_NAME, nextLocale, {
+      path: "/",
+      sameSite: "lax",
+      expires: 365,
+    });
 
     setIsMenuOpen(false);
+
+    window.location.reload();
   };
 
   return (
@@ -109,7 +114,7 @@ function NavbarContent() {
                 {item.title}
 
                 {isActive && (
-                  <span className="absolute bottom-0 right-0 h-0.5 w-full rounded-full bg-orange" />
+                  <span className="absolute bottom-0 inset-s-0 h-0.5 w-full rounded-full bg-orange" />
                 )}
               </Link>
             );
@@ -161,8 +166,10 @@ function NavbarContent() {
             <ShoppingBag size={21} strokeWidth={1.8} />
 
             {totalItems > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-white">
-                {totalItems > 99 ? "99+" : totalItems}
+              <span className="absolute -inset-e-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-orange px-1 text-[10px] font-bold text-white">
+                {totalItems > 99
+                  ? `${format.number(99)}+`
+                  : format.number(totalItems)}
               </span>
             )}
           </Link>

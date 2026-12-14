@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { getProductById } from "@/services/productApi";
 import ProductsForm from "@/components/admin/products/ProductsForm";
@@ -43,13 +44,15 @@ function EditProductLoading() {
 }
 
 function EditProductPage({ params }: EditProductPageProps) {
+  const t = useTranslations("Admin.products");
+
   return (
     <div>
       <div className="mb-8">
-        <h2 className="text-2xl font-bold">ویرایش محصول</h2>
+        <h2 className="text-2xl font-bold">{t("editTitle")}</h2>
 
         <p className="mt-2 text-sm text-muted-foreground">
-          اطلاعات محصول موردنظر را ویرایش کنید.
+          {t("editSubtitle")}
         </p>
       </div>
 

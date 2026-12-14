@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 import { getProducts } from "@/services/productApi";
 import ProductsTable from "@/components/admin/products/ProductsTable";
@@ -48,19 +49,21 @@ function ProductsLoading() {
 }
 
 async function AdminPage({ searchParams }: AdminPageProps) {
+  const t = await getTranslations("Admin.products");
+
   return (
     <div>
       <div className="mb-6 flex flex-col items-start gap-4 sm:mb-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-bold sm:text-2xl">مدیریت محصولات</h2>
+          <h2 className="text-xl font-bold sm:text-2xl">{t("listTitle")}</h2>
 
           <p className="mt-2 text-sm text-muted-foreground">
-            محصولات فروشگاه خود را مدیریت کنید.
+            {t("listSubtitle")}
           </p>
         </div>
 
         <Link href="/admin/products/new" className="w-full sm:w-auto">
-          <Button className="w-full sm:w-auto">افزودن محصول</Button>
+          <Button className="w-full sm:w-auto">{t("addProduct")}</Button>
         </Link>
       </div>
 

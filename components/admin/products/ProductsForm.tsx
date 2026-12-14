@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import {
   createProduct,
@@ -14,12 +15,43 @@ import {
 
 import ProductPriceInput from "./ProductPriceInput";
 
+const UPLOAD_ERROR_CODES = [
+  "NO_FILE",
+  "INVALID_TYPE",
+  "TOO_LARGE",
+  "UPLOAD_FAILED",
+  "INVALID_PUBLIC_IDS",
+  "DELETE_FAILED",
+] as const;
+
+type UploadErrorCode = (typeof UPLOAD_ERROR_CODES)[number];
+
+function isUploadErrorCode(value: string | undefined): value is UploadErrorCode {
+  return (
+    value !== undefined &&
+    (UPLOAD_ERROR_CODES as readonly string[]).includes(value)
+  );
+}
+
+class LocalizedError extends Error {}
+
+class ImageUploadError extends LocalizedError {
+  constructor(
+    readonly code: string | undefined,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
 interface ProductFormProps {
   initialData?: IProduct;
 }
 
 function ProductsForm({ initialData }: ProductFormProps) {
   const router = useRouter();
+  const t = useTranslations("Admin.form");
+  const tErrors = useTranslations("Admin.uploadErrors");
 
   const isEditMode = Boolean(initialData);
 
@@ -37,6 +69,10 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
   const [error, setError] = useState("");
   const [imageError, setImageError] = useState("");
+
+  function translateUploadError(code: string | undefined) {
+    return isUploadErrorCode(code) ? tErrors(code) : t("tryAgain");
+  }
 
   function handleChange(
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -76,20 +112,24 @@ function ProductsForm({ initialData }: ProductFormProps) {
             url?: string;
             publicId?: string;
             message?: string;
+            code?: string;
           };
 
           try {
             result = JSON.parse(responseText);
           } catch {
-            throw new Error("پاسخ سرور معتبر نیست.");
+            throw new LocalizedError(t("invalidResponse"));
           }
 
           if (!response.ok) {
-            throw new Error(result.message || "آپلود تصویر ناموفق بود.");
+            throw new ImageUploadError(
+              result.code,
+              result.message ?? t("uploadFailed"),
+            );
           }
 
           if (!result.url || !result.publicId) {
-            throw new Error("اطلاعات تصویر کامل دریافت نشد.");
+            throw new LocalizedError(t("incompleteImage"));
           }
 
           return {
@@ -129,16 +169,23 @@ function ProductsForm({ initialData }: ProductFormProps) {
       if (failedResults.length > 0) {
         const firstError = failedResults[0].reason;
 
-        setImageError(
-          `${failedResults.length} تصویر از ${files.length} تصویر آپلود نشد. ${
-            firstError instanceof Error
+        const reason =
+          firstError instanceof ImageUploadError
+            ? translateUploadError(firstError.code)
+            : firstError instanceof LocalizedError
               ? firstError.message
-              : "لطفاً دوباره تلاش کنید."
-          }`,
+              : t("tryAgain");
+
+        setImageError(
+          t("uploadPartial", {
+            failed: failedResults.length,
+            total: files.length,
+            reason,
+          }),
         );
       }
     } catch {
-      setImageError("آپلود تصاویر با خطا مواجه شد.");
+      setImageError(t("uploadFailed"));
     } finally {
       setIsUploadingImages(false);
     }
@@ -179,18 +226,16 @@ function ProductsForm({ initialData }: ProductFormProps) {
     setImageError("");
 
     if (isUploadingImages) {
-      setImageError("لطفاً صبر کنید تا آپلود تصاویر تمام شود.");
+      setImageError(t("waitForUpload"));
       return;
     }
 
     if (formData.images.length === 0) {
-      setImageError("حداقل یک تصویر برای محصول انتخاب کنید.");
+      setImageError(t("minImage"));
       return;
     }
 
     setIsLoading(true);
-
-    let productSaved = false;
 
     try {
       if (initialData) {
@@ -198,9 +243,13 @@ function ProductsForm({ initialData }: ProductFormProps) {
       } else {
         await createProduct(formData);
       }
+    } catch {
+      setError(t("saveFailed"));
+      setIsLoading(false);
+      return;
+    }
 
-      productSaved = true;
-
+    try {
       const currentPublicIds = new Set(
         formData.images
           .map((image) => image.publicId)
@@ -234,10 +283,18 @@ function ProductsForm({ initialData }: ProductFormProps) {
           }),
         });
 
-        const result = await response.json();
+        const result: {
+          message?: string;
+          code?: string;
+          deleted?: Record<string, string>;
+        } = await response.json();
 
         if (!response.ok) {
-          throw new Error(result.message || "حذف تصاویر قدیمی ناموفق بود.");
+          throw new LocalizedError(
+            isUploadErrorCode(result.code)
+              ? tErrors(result.code)
+              : t("oldImageDeleteFailed"),
+          );
         }
 
         const failedIds = removedPublicIds.filter(
@@ -245,26 +302,21 @@ function ProductsForm({ initialData }: ProductFormProps) {
         );
 
         if (failedIds.length > 0) {
-          throw new Error("بعضی از تصاویر از Cloudinary حذف نشدند.");
+          throw new LocalizedError(t("cloudinaryDeletePartial"));
         }
       }
 
       router.push("/admin/products");
       router.refresh();
     } catch (error) {
-      if (productSaved) {
-        setError(
-          error instanceof Error
-            ? `محصول ذخیره شد، اما ${error.message}`
-            : "محصول ذخیره شد، اما حذف تصاویر ناموفق بود.",
-        );
-      } else {
-        setError(
-          error instanceof Error
-            ? error.message
-            : "ثبت اطلاعات محصول با خطا مواجه شد.",
-        );
-      }
+      setError(
+        t("savedBut", {
+          error:
+            error instanceof LocalizedError
+              ? error.message
+              : t("savedButImages"),
+        }),
+      );
     } finally {
       setIsLoading(false);
     }
@@ -272,10 +324,10 @@ function ProductsForm({ initialData }: ProductFormProps) {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-      {/* عنوان محصول */}
+      {/* Product title */}
       <div className="space-y-2">
         <label htmlFor="title" className="text-sm font-medium">
-          عنوان محصول
+          {t("titleLabel")}
         </label>
 
         <input
@@ -286,14 +338,14 @@ function ProductsForm({ initialData }: ProductFormProps) {
           onChange={handleChange}
           required
           className="w-full min-w-0 rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
-          placeholder="عنوان محصول را وارد کنید"
+          placeholder={t("titlePlaceholder")}
         />
       </div>
 
-      {/* توضیحات محصول */}
+      {/* Product description */}
       <div className="space-y-2">
         <label htmlFor="description" className="text-sm font-medium">
-          توضیحات محصول
+          {t("descriptionLabel")}
         </label>
 
         <textarea
@@ -304,16 +356,16 @@ function ProductsForm({ initialData }: ProductFormProps) {
           required
           rows={5}
           className="w-full min-w-0 resize-y rounded-lg border bg-background px-3 py-2 outline-none focus:ring-2 focus:ring-ring"
-          placeholder="توضیحات محصول را وارد کنید"
+          placeholder={t("descriptionPlaceholder")}
         />
       </div>
 
-      {/* قیمت محصول */}
+      {/* Product price */}
       <div className="space-y-2">
         <ProductPriceInput
           id="price"
           name="price"
-          label="قیمت محصول (تومان)"
+          label={t("priceLabel")}
           value={formData.price}
           onChange={(value) =>
             setFormData((prev) => ({
@@ -321,15 +373,15 @@ function ProductsForm({ initialData }: ProductFormProps) {
               price: value,
             }))
           }
-          placeholder="قیمت محصول را وارد کنید"
+          placeholder={t("pricePlaceholder")}
         />
       </div>
 
-      {/* تصاویر محصول */}
+      {/* Product images */}
       <div className="space-y-4">
         <div className="space-y-2">
           <label htmlFor="images" className="text-sm font-medium">
-            تصاویر محصول
+            {t("imagesLabel")}
           </label>
 
           <input
@@ -339,27 +391,27 @@ function ProductsForm({ initialData }: ProductFormProps) {
             multiple
             onChange={handleImageChange}
             disabled={isUploadingImages}
-            className="block w-full min-w-0 cursor-pointer rounded-lg border bg-background p-2 text-sm file:ml-2 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-primary-foreground sm:p-3 sm:file:ml-4 sm:file:px-4"
+            className="block w-full min-w-0 cursor-pointer rounded-lg border bg-background p-2 text-sm file:me-2 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-primary-foreground sm:p-3 sm:file:me-4 sm:file:px-4"
           />
 
           <p className="text-xs leading-6 text-muted-foreground">
-            فرمت‌های مجاز: JPG، PNG و WEBP. حداکثر حجم هر تصویر ۵ مگابایت است.
+            {t("imagesHelp")}
           </p>
         </div>
 
-        {/* وضعیت آپلود */}
+        {/* Upload status */}
         {isUploadingImages && (
-          <p className="text-sm text-orange">در حال آپلود تصاویر...</p>
+          <p className="text-sm text-orange">{t("uploading")}</p>
         )}
 
-        {/* خطای تصاویر */}
+        {/* Image errors */}
         {imageError && (
           <p role="alert" className="text-sm text-destructive">
             {imageError}
           </p>
         )}
 
-        {/* پیش‌نمایش گالری */}
+        {/* Gallery preview */}
         {formData.images.length > 0 && (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {formData.images.map((image, index) => (
@@ -370,13 +422,13 @@ function ProductsForm({ initialData }: ProductFormProps) {
                 <div className="relative overflow-hidden rounded-lg border bg-background">
                   <img
                     src={image.url}
-                    alt={`تصویر محصول ${index + 1}`}
+                    alt={t("imageAlt", { index: index + 1 })}
                     className="h-40 w-full object-contain sm:h-36"
                   />
 
                   {image.isPrimary && (
-                    <span className="absolute right-2 top-2 rounded-md bg-primary px-2 py-1 text-xs text-primary-foreground">
-                      تصویر اصلی
+                    <span className="absolute end-2 top-2 rounded-md bg-primary px-2 py-1 text-xs text-primary-foreground">
+                      {t("primaryBadge")}
                     </span>
                   )}
                 </div>
@@ -388,7 +440,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
                       onClick={() => handleSetPrimaryImage(index)}
                       className="text-xs text-orange hover:underline"
                     >
-                      انتخاب تصویر اصلی
+                      {t("setPrimary")}
                     </button>
                   )}
 
@@ -397,7 +449,7 @@ function ProductsForm({ initialData }: ProductFormProps) {
                     onClick={() => handleRemoveImage(index)}
                     className="text-xs text-destructive hover:underline"
                   >
-                    حذف تصویر
+                    {t("removeImage")}
                   </button>
                 </div>
               </div>
@@ -406,26 +458,26 @@ function ProductsForm({ initialData }: ProductFormProps) {
         )}
       </div>
 
-      {/* خطای ثبت محصول */}
+      {/* Submit error */}
       {error && (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}
 
-      {/* دکمه ثبت */}
+      {/* Submit button */}
       <button
         type="submit"
         disabled={isLoading || isUploadingImages}
         className="w-full rounded-lg bg-primary px-6 py-3 text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
       >
         {isUploadingImages
-          ? "در حال آپلود تصاویر..."
+          ? t("uploading")
           : isLoading
-            ? "در حال ذخیره..."
+            ? t("saving")
             : isEditMode
-              ? "ذخیره تغییرات"
-              : "ثبت محصول"}
+              ? t("save")
+              : t("submit")}
       </button>
     </form>
   );

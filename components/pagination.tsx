@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { useFormatter, useTranslations } from "next-intl";
 
 interface Props {
   currentPage: number;
@@ -21,6 +22,8 @@ function Pagination({
   maxPrice,
   basePath = "/store",
 }: Props) {
+  const t = useTranslations("Pagination");
+  const format = useFormatter();
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   const buttonStyle =
@@ -48,7 +51,7 @@ function Pagination({
     <div className="flex flex-wrap items-center justify-center gap-3 py-10">
       {prevPage !== null && (
         <Link href={createPageUrl(prevPage)} className={`${buttonStyle} px-5`}>
-          قبلی
+          {t("previous")}
         </Link>
       )}
 
@@ -64,14 +67,14 @@ function Pagination({
                 : buttonStyle
             }
           >
-            {page}
+            {format.number(page)}
           </Link>
         ))}
       </div>
 
       {nextPage !== null && (
         <Link href={createPageUrl(nextPage)} className={`${buttonStyle} px-5`}>
-          بعدی
+          {t("next")}
         </Link>
       )}
     </div>

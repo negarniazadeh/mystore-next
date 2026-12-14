@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import { Trash2 } from "lucide-react";
 
 import { deleteProduct, type IProduct } from "@/services/productApi";
@@ -24,6 +25,9 @@ interface DeleteProductsDialogProps {
 
 function DeleteProductsDialog({ product }: DeleteProductsDialogProps) {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useTranslations("Admin.deleteDialog");
+  const direction = locale === "fa" ? "rtl" : "ltr";
 
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState("");
@@ -36,7 +40,7 @@ function DeleteProductsDialog({ product }: DeleteProductsDialogProps) {
       await deleteProduct(product.id);
       router.refresh();
     } catch {
-      setError("حذف محصول با خطا مواجه شد. لطفاً دوباره تلاش کنید.");
+      setError(t("error"));
       setIsDeleting(false);
     }
   }
@@ -44,20 +48,19 @@ function DeleteProductsDialog({ product }: DeleteProductsDialogProps) {
   return (
     <AlertDialog>
       <AlertDialogTrigger
-        aria-label={`حذف ${product.title}`}
-        title="حذف محصول"
+        aria-label={t("triggerAria", { title: product.title })}
+        title={t("title")}
         className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-destructive/10 hover:text-destructive"
       >
         <Trash2 size={16} />
       </AlertDialogTrigger>
 
-      <AlertDialogContent dir="rtl">
+      <AlertDialogContent dir={direction}>
         <AlertDialogHeader>
-          <AlertDialogTitle>حذف محصول</AlertDialogTitle>
+          <AlertDialogTitle>{t("title")}</AlertDialogTitle>
 
           <AlertDialogDescription>
-            آیا از حذف محصول «{product.title}» مطمئن هستید؟ این عملیات قابل
-            بازگشت نیست.
+            {t("description", { title: product.title })}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -68,14 +71,16 @@ function DeleteProductsDialog({ product }: DeleteProductsDialogProps) {
         )}
 
         <AlertDialogFooter>
-          <AlertDialogCancel disabled={isDeleting}>انصراف</AlertDialogCancel>
+          <AlertDialogCancel disabled={isDeleting}>
+            {t("cancel")}
+          </AlertDialogCancel>
 
           <AlertDialogAction
             onClick={handleDelete}
             disabled={isDeleting}
             className="!bg-[#b42318] !text-white hover:!bg-[#941b13]hover:bg-destructive/90"
           >
-            {isDeleting ? "در حال حذف..." : "حذف محصول"}
+            {isDeleting ? t("deleting") : t("confirm")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

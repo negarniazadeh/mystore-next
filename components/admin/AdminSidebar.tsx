@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import Cookies from "js-cookie";
 import {
   X,
@@ -33,36 +34,37 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 
-const menuItems = [
-  {
-    title: "داشبورد",
-    href: "/admin",
-    icon: LayoutDashboard,
-  },
-  {
-    title: "محصولات",
-    href: "/admin/products",
-    icon: Package,
-  },
-  {
-    title: "سفارش‌ها",
-    href: "/admin/orders",
-    icon: ShoppingCart,
-  },
-  {
-    title: "کاربران",
-    href: "/admin/users",
-    icon: Users,
-  },
-  {
-    title: "تنظیمات",
-    href: "/admin/settings",
-    icon: Settings,
-  },
-];
-
 function SidebarNavigation() {
   const pathname = usePathname();
+  const t = useTranslations("Admin.sidebar");
+
+  const menuItems = [
+    {
+      title: t("dashboard"),
+      href: "/admin",
+      icon: LayoutDashboard,
+    },
+    {
+      title: t("products"),
+      href: "/admin/products",
+      icon: Package,
+    },
+    {
+      title: t("orders"),
+      href: "/admin/orders",
+      icon: ShoppingCart,
+    },
+    {
+      title: t("users"),
+      href: "/admin/users",
+      icon: Users,
+    },
+    {
+      title: t("settings"),
+      href: "/admin/settings",
+      icon: Settings,
+    },
+  ];
 
   return (
     <SidebarMenu>
@@ -95,6 +97,10 @@ function SidebarNavigation() {
 function AdminSidebar() {
   const router = useRouter();
   const { isMobile } = useSidebar();
+  const locale = useLocale();
+  const t = useTranslations("Admin.sidebar");
+  const isRtl = locale === "fa";
+  const direction = isRtl ? "rtl" : "ltr";
 
   function handleLogout() {
     Cookies.remove("auth-token", {
@@ -107,11 +113,13 @@ function AdminSidebar() {
 
   return (
     <Sidebar
-      side="right"
+      side={isRtl ? "right" : "left"}
       collapsible="offcanvas"
       variant="sidebar"
-      dir="rtl"
-      className="border-l"
+      dir={direction}
+      className="border-e"
+      mobileTitle={t("mobileTitle")}
+      mobileDescription={t("mobileDescription")}
     >
       <SidebarHeader className="h-20 flex-row items-center justify-between px-4">
         <Link href="/admin" className="flex items-center gap-3 px-2">
@@ -129,7 +137,7 @@ function AdminSidebar() {
                 variant="ghost"
                 size="icon"
                 className="shrink-0 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                aria-label="بستن منو"
+                aria-label={t("closeMenu")}
               />
             }
           >
@@ -142,7 +150,7 @@ function AdminSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>مدیریت فروشگاه</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("groupLabel")}</SidebarGroupLabel>
 
           <SidebarGroupContent>
             <Suspense fallback={<div className="h-40" />}>
@@ -159,22 +167,22 @@ function AdminSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               render={<Link href="/" />}
-              tooltip="مشاهده فروشگاه"
+              tooltip={t("viewStore")}
               className="h-11"
             >
               <Store />
-              <span>مشاهده فروشگاه</span>
+              <span>{t("viewStore")}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
 
           <SidebarMenuItem>
             <SidebarMenuButton
               onClick={handleLogout}
-              tooltip="خروج از حساب"
+              tooltip={t("logout")}
               className="h-11 text-destructive hover:text-destructive"
             >
               <LogOut />
-              <span>خروج از حساب</span>
+              <span>{t("logout")}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

@@ -1,4 +1,8 @@
 {
+  "Metadata": {
+    "title": "فروشگاه من",
+    "description": "فروشگاه من — خرید آنلاین"
+  },
   "Navbar": {
     "home": "صفحه اصلی",
     "store": "فروشگاه",
@@ -9,5 +13,214 @@
     "closeMenu": "بستن منو",
     "switchToEnglish": "تغییر زبان به انگلیسی",
     "switchToPersian": "تغییر زبان به فارسی"
+  },
+  "ThemeToggle": {
+    "enableLight": "فعال کردن حالت روشن",
+    "enableDark": "فعال کردن حالت تاریک",
+    "lightMode": "حالت روشن",
+    "darkMode": "حالت تاریک"
+  },
+  "Home": {
+    "heroAlt": "محصولات دیجیتال فروشگاه",
+    "eyebrow": "دنیای تکنولوژی، یک انتخاب هوشمندانه",
+    "titleLine1": "تجربه‌ای متفاوت",
+    "titleLine2": "از دنیای",
+    "titleAccent": "تکنولوژی و نوآوری",
+    "description": "جدیدترین محصولات دیجیتال را با کیفیتی عالی تجربه کنید. انتخاب‌های هوشمندانه برای زندگی مدرن، فقط چند قدم با شما فاصله دارند.",
+    "browseProducts": "مشاهده محصولات",
+    "visitStore": "فروشگاه ما"
+  },
+  "Store": {
+    "loading": "در حال دریافت محصولات...",
+    "openFilters": "باز کردن فیلتر محصولات",
+    "closeFilters": "بستن فیلتر محصولات"
+  },
+  "SearchFilter": {
+    "searchLabel": "جستجوی محصول",
+    "searchPlaceholder": "نام محصول را وارد کنید...",
+    "priceRange": "محدوده قیمت",
+    "minPrice": "حداقل قیمت",
+    "maxPrice": "حداکثر قیمت",
+    "minPlaceholder": "مثلاً 10,000,000",
+    "maxPlaceholder": "مثلاً 50,000,000",
+    "apply": "اعمال فیلتر",
+    "clear": "پاک کردن فیلترها"
+  },
+  "Products": {
+    "empty": "محصولی برای نمایش وجود ندارد.",
+    "viewDetails": "مشاهده جزئیات"
+  },
+  "ProductDetails": {
+    "loading": "در حال دریافت اطلاعات محصول...",
+    "badge": "جزئیات محصول",
+    "priceLabel": "قیمت محصول",
+    "quantityLabel": "تعداد محصول",
+    "thumbnailAria": "نمایش تصویر {index} محصول",
+    "thumbnailAlt": "{title} - تصویر {index}"
+  },
+  "Pagination": {
+    "previous": "قبلی",
+    "next": "بعدی"
+  },
+  "Cart": {
+    "pageLoading": "در حال دریافت اطلاعات سبد خرید...",
+    "title": "سبد خرید شما",
+    "subtitle": "محصولات انتخاب‌شده برای خرید",
+    "itemsCount": "{count} محصول",
+    "increaseQuantity": "افزایش تعداد",
+    "decreaseQuantity": "کاهش تعداد",
+    "removeProduct": "حذف محصول",
+    "removeProductAria": "حذف محصول از سبد خرید",
+    "fetchError": "دریافت اطلاعات محصولات با خطا مواجه شد.",
+    "emptyTitle": "سبد خرید شما خالی است!",
+    "emptyLine1": "هنوز محصولی به سبد خرید اضافه نکرده‌اید.",
+    "emptyLine2": "می‌توانید از فروشگاه محصولات موردعلاقه‌تان را انتخاب کنید.",
+    "browseStore": "مشاهده فروشگاه",
+    "loading": "در حال دریافت اطلاعات محصولات...",
+    "productsNotFound": "اطلاعات محصولات سبد خرید پیدا نشد.",
+    "selectedProduct": "محصول انتخاب‌شده",
+    "unitPrice": "قیمت واحد",
+    "quantity": "تعداد محصول",
+    "finalPrice": "قیمت نهایی",
+    "orderSummary": "خلاصه سفارش",
+    "productCount": "تعداد محصولات",
+    "productsPrice": "قیمت محصولات",
+    "shipping": "هزینه ارسال",
+    "free": "رایگان",
+    "discountLabel": "سود شما از این خرید",
+    "payable": "مبلغ قابل پرداخت",
+    "checkout": "ادامه فرایند خرید"
+  },
+  "Coupon": {
+    "title": "کد تخفیف دارید؟",
+    "description": "کد تخفیف خود را وارد کنید و از خریدتان لذت ببرید.",
+    "placeholder": "کد تخفیف...",
+    "apply": "اعمال",
+    "checking": "بررسی...",
+    "empty": "لطفاً کد تخفیف را وارد کنید",
+    "invalid": "کد تخفیف معتبر نیست",
+    "success": "کد تخفیف با موفقیت اعمال شد",
+    "error": "خطا در بررسی کد تخفیف"
+  },
+  "Auth": {
+    "title": "خوش برگشتی!",
+    "subtitle": "برای ورود به حساب کاربری خود، اطلاعاتت رو وارد کن.",
+    "email": "ایمیل",
+    "emailPlaceholder": "example@email.com",
+    "password": "رمز عبور",
+    "passwordPlaceholder": "رمز عبور خود را وارد کنید",
+    "showPassword": "نمایش رمز عبور",
+    "hidePassword": "مخفی کردن رمز عبور",
+    "rememberMe": "مرا به خاطر بسپار",
+    "forgotPassword": "فراموشی رمز عبور؟",
+    "error": "ایمیل یا رمز عبور اشتباه است.",
+    "submit": "ورود به حساب کاربری",
+    "noAccount": "هنوز حساب کاربری نداری؟",
+    "register": "ثبت‌نام کن",
+    "visualTitle": "به فروشگاه ما خوش آمدی",
+    "visualDescription": "تجربه‌ای ساده و لذت‌بخش از خرید محصولات دیجیتال، فقط با چند کلیک فاصله داره."
+  },
+  "Admin": {
+    "header": {
+      "title": "پنل مدیریت",
+      "adminUser": "مدیر سیستم",
+      "openMenu": "باز کردن منو",
+      "closeMenu": "بستن منو"
+    },
+    "sidebar": {
+      "groupLabel": "مدیریت فروشگاه",
+      "dashboard": "داشبورد",
+      "products": "محصولات",
+      "orders": "سفارش‌ها",
+      "users": "کاربران",
+      "settings": "تنظیمات",
+      "viewStore": "مشاهده فروشگاه",
+      "logout": "خروج از حساب",
+      "closeMenu": "بستن منو",
+      "mobileTitle": "منوی کناری",
+      "mobileDescription": "نمایش منوی کناری در حالت موبایل."
+    },
+    "products": {
+      "listTitle": "مدیریت محصولات",
+      "listSubtitle": "محصولات فروشگاه خود را مدیریت کنید.",
+      "addProduct": "افزودن محصول",
+      "newTitle": "افزودن محصول جدید",
+      "newSubtitle": "اطلاعات محصول جدید را وارد کنید.",
+      "editTitle": "ویرایش محصول",
+      "editSubtitle": "اطلاعات محصول موردنظر را ویرایش کنید."
+    },
+    "table": {
+      "title": "لیست محصولات",
+      "subtitle": "محصولات ثبت‌شده در فروشگاه",
+      "product": "محصول",
+      "id": "شناسه",
+      "price": "قیمت",
+      "status": "وضعیت",
+      "actions": "عملیات",
+      "noImage": "بدون تصویر",
+      "registered": "ثبت‌شده",
+      "editAria": "ویرایش {title}",
+      "editTitle": "ویرایش محصول",
+      "empty": "هنوز محصولی ثبت نشده است."
+    },
+    "form": {
+      "titleLabel": "عنوان محصول",
+      "titlePlaceholder": "عنوان محصول را وارد کنید",
+      "descriptionLabel": "توضیحات محصول",
+      "descriptionPlaceholder": "توضیحات محصول را وارد کنید",
+      "priceLabel": "قیمت محصول (تومان)",
+      "pricePlaceholder": "قیمت محصول را وارد کنید",
+      "imagesLabel": "تصاویر محصول",
+      "imagesHelp": "فرمت‌های مجاز: JPG، PNG و WEBP. حداکثر حجم هر تصویر ۵ مگابایت است.",
+      "uploading": "در حال آپلود تصاویر...",
+      "primaryBadge": "تصویر اصلی",
+      "setPrimary": "انتخاب تصویر اصلی",
+      "removeImage": "حذف تصویر",
+      "imageAlt": "تصویر محصول {index}",
+      "submit": "ثبت محصول",
+      "save": "ذخیره تغییرات",
+      "saving": "در حال ذخیره...",
+      "waitForUpload": "لطفاً صبر کنید تا آپلود تصاویر تمام شود.",
+      "minImage": "حداقل یک تصویر برای محصول انتخاب کنید.",
+      "uploadFailed": "آپلود تصاویر با خطا مواجه شد.",
+      "uploadPartial": "{failed} تصویر از {total} تصویر آپلود نشد. {reason}",
+      "tryAgain": "لطفاً دوباره تلاش کنید.",
+      "invalidResponse": "پاسخ سرور معتبر نیست.",
+      "incompleteImage": "اطلاعات تصویر کامل دریافت نشد.",
+      "oldImageDeleteFailed": "حذف تصاویر قدیمی ناموفق بود.",
+      "cloudinaryDeletePartial": "بعضی از تصاویر از Cloudinary حذف نشدند.",
+      "savedBut": "محصول ذخیره شد، اما {error}",
+      "savedButImages": "محصول ذخیره شد، اما حذف تصاویر ناموفق بود.",
+      "saveFailed": "ثبت اطلاعات محصول با خطا مواجه شد."
+    },
+    "deleteDialog": {
+      "triggerAria": "حذف {title}",
+      "title": "حذف محصول",
+      "description": "آیا از حذف محصول «{title}» مطمئن هستید؟ این عملیات قابل بازگشت نیست.",
+      "cancel": "انصراف",
+      "confirm": "حذف محصول",
+      "deleting": "در حال حذف...",
+      "error": "حذف محصول با خطا مواجه شد. لطفاً دوباره تلاش کنید."
+    },
+    "uploadErrors": {
+      "NO_FILE": "فایلی ارسال نشده است.",
+      "INVALID_TYPE": "فرمت تصویر معتبر نیست.",
+      "TOO_LARGE": "حجم تصویر نباید بیشتر از ۵ مگابایت باشد.",
+      "UPLOAD_FAILED": "آپلود تصویر ناموفق بود.",
+      "INVALID_PUBLIC_IDS": "شناسه تصاویر معتبر نیست.",
+      "DELETE_FAILED": "حذف تصاویر از Cloudinary با خطا مواجه شد."
+    }
+  },
+  "Common": {
+    "currency": "تومان",
+    "retry": "تلاش مجدد",
+    "productFilters": "فیلتر محصولات",
+    "backToStore": "بازگشت به فروشگاه",
+    "noProductImage": "تصویری برای این محصول وجود ندارد."
+  },
+  "NotFound": {
+    "title": "صفحه پیدا نشد",
+    "description": "صفحه‌ای که به دنبال آن هستید وجود ندارد یا جابه‌جا شده است.",
+    "backHome": "بازگشت به صفحه اصلی"
   }
 }

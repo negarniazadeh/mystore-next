@@ -2,11 +2,15 @@ import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 import type { IProduct } from "@/services/productApi";
 import Image from "next/image";
 import Link from "next/link";
+import { useFormatter, useTranslations } from "next-intl";
 
 type IProductItemProps = Pick<IProduct, "id" | "title" | "price" | "images">;
 
 function ProductItem({ id, images, title, price }: IProductItemProps) {
   const primaryImage = getPrimaryImage(images);
+  const t = useTranslations("Products");
+  const tCommon = useTranslations("Common");
+  const format = useFormatter();
 
   return (
     <div className="group overflow-hidden rounded-3xl border border-cream-border bg-warm-white p-2 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
@@ -22,14 +26,14 @@ function ProductItem({ id, images, title, price }: IProductItemProps) {
             />
           ) : (
             <div className="flex h-full items-center justify-center text-sm text-muted-brown">
-              تصویری برای این محصول وجود ندارد
+              {tCommon("noProductImage")}
             </div>
           )}
         </div>
       </Link>
 
       <div className="px-2 pb-2 pt-4">
-        <h3 className="mb-4 truncate text-right text-base font-bold text-brown">
+        <h3 className="mb-4 truncate text-start text-base font-bold text-brown">
           {title}
         </h3>
 
@@ -38,13 +42,13 @@ function ProductItem({ id, images, title, price }: IProductItemProps) {
             href={`/store/${id}`}
             className="shrink-0 rounded-full bg-orange px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-orange-dark"
           >
-            مشاهده جزئیات
+            {t("viewDetails")}
           </Link>
 
           <p className="text-sm font-bold text-caramel">
-            {price.toLocaleString("fa-IR")}
-            <span className="mr-1 text-xs font-medium text-muted-brown">
-              تومان
+            {format.number(price)}
+            <span className="ms-1 text-xs font-medium text-muted-brown">
+              {tCommon("currency")}
             </span>
           </p>
         </div>

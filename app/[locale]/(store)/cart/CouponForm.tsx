@@ -2,8 +2,10 @@
 
 import { getCouponByCode, ICoupon } from "@/services/couponApi";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
+  const t = useTranslations("Coupon");
   const [discount, setDiscount] = useState("");
   const [couponMessage, setCouponMessage] = useState("");
   const [isChecking, setIsChecking] = useState(false);
@@ -12,7 +14,7 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
   async function handleApplyDiscount() {
     if (!discount.trim()) {
       setIsSuccess(false);
-      setCouponMessage("لطفاً کد تخفیف را وارد کنید");
+      setCouponMessage(t("empty"));
       return;
     }
 
@@ -24,16 +26,16 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
       const coupon = await getCouponByCode(discount.trim());
 
       if (!coupon) {
-        setCouponMessage("کد تخفیف معتبر نیست");
+        setCouponMessage(t("invalid"));
         return;
       }
 
       onApply(coupon);
       setDiscount("");
       setIsSuccess(true);
-      setCouponMessage("کد تخفیف با موفقیت اعمال شد");
+      setCouponMessage(t("success"));
     } catch {
-      setCouponMessage("خطا در بررسی کد تخفیف");
+      setCouponMessage(t("error"));
     } finally {
       setIsChecking(false);
     }
@@ -42,10 +44,10 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
   return (
     <div className="my-6 rounded-2xl border border-cream-border bg-cream p-4">
       <div className="mb-4">
-        <h3 className="mb-1 font-extrabold text-brown">کد تخفیف دارید؟</h3>
+        <h3 className="mb-1 font-extrabold text-brown">{t("title")}</h3>
 
         <p className="text-xs leading-6 text-muted-brown">
-          کد تخفیف خود را وارد کنید و از خریدتان لذت ببرید.
+          {t("description")}
         </p>
       </div>
 
@@ -58,7 +60,7 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
             setCouponMessage("");
             setIsSuccess(false);
           }}
-          placeholder="کد تخفیف..."
+          placeholder={t("placeholder")}
           disabled={isChecking}
           className="min-w-0 flex-1 rounded-xl border border-cream-border bg-warm-white px-3 py-3 text-sm text-brown outline-none transition-all placeholder:text-muted-brown/70 focus:border-orange focus:ring-2 focus:ring-orange/20 disabled:opacity-60"
         />
@@ -69,7 +71,7 @@ function CouponForm({ onApply }: { onApply: (coupon: ICoupon) => void }) {
           disabled={isChecking}
           className="shrink-0 rounded-xl border border-orange bg-orange px-4 py-3 text-sm font-bold text-white transition-colors hover:border-orange-dark hover:bg-orange-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {isChecking ? "بررسی..." : "اعمال"}
+          {isChecking ? t("checking") : t("apply")}
         </button>
       </div>
 

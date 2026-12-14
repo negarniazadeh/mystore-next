@@ -9,10 +9,14 @@ import { getPrimaryImage } from "@/helpers/getPrimaryImage";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
 import CouponForm from "./CouponForm";
 
 function CartContent() {
   const { cartItems } = useShoppingCartContext();
+  const t = useTranslations("Cart");
+  const tCommon = useTranslations("Common");
+  const format = useFormatter();
 
   // Product IDs
   const cartProductIds = cartItems
@@ -23,7 +27,7 @@ function CartContent() {
   // Products states
   const [products, setProducts] = useState<IProduct[]>([]);
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
 
   // Discount states
@@ -38,7 +42,7 @@ function CartContent() {
     async function fetchCartProducts() {
       try {
         setIsLoading(true);
-        setError(null);
+        setHasError(false);
 
         const productIds = cartProductIds.split(",");
 
@@ -56,7 +60,7 @@ function CartContent() {
       } catch {
         if (ignore) return;
 
-        setError("دریافت اطلاعات محصولات با خطا مواجه شد.");
+        setHasError(true);
       } finally {
         if (!ignore) {
           setIsLoading(false);
@@ -81,20 +85,20 @@ function CartContent() {
           </div>
 
           <h2 className="mb-3 text-2xl font-extrabold text-brown">
-            سبد خرید شما خالی است!
+            {t("emptyTitle")}
           </h2>
 
           <p className="mb-8 text-sm leading-7 text-muted-brown">
-            هنوز محصولی به سبد خرید اضافه نکرده‌اید.
+            {t("emptyLine1")}
             <br />
-            می‌توانید از فروشگاه محصولات موردعلاقه‌تان را انتخاب کنید.
+            {t("emptyLine2")}
           </p>
 
           <Link
             href="/store"
             className="rounded-xl bg-orange px-8 py-3 font-bold text-white transition-colors hover:bg-caramel"
           >
-            مشاهده فروشگاه
+            {t("browseStore")}
           </Link>
         </div>
       </Container>
@@ -106,30 +110,28 @@ function CartContent() {
     return (
       <Container>
         <div className="flex min-h-[65vh] items-center justify-center">
-          <p className="text-lg font-bold text-brown">
-            در حال دریافت اطلاعات محصولات...
-          </p>
+          <p className="text-lg font-bold text-brown">{t("loading")}</p>
         </div>
       </Container>
     );
   }
 
   // Error state
-  if (error) {
+  if (hasError) {
     return (
       <Container>
         <div className="flex min-h-[65vh] flex-col items-center justify-center gap-4">
-          <p className="font-bold text-red-600">{error}</p>
+          <p className="font-bold text-red-600">{t("fetchError")}</p>
 
           <button
             type="button"
             onClick={() => {
-              setError(null);
+              setHasError(false);
               setRetryCount((count) => count + 1);
             }}
             className="rounded-xl bg-orange px-6 py-3 font-bold text-white transition-colors hover:bg-caramel"
           >
-            تلاش مجدد
+            {tCommon("retry")}
           </button>
         </div>
       </Container>
@@ -155,16 +157,14 @@ function CartContent() {
     return (
       <Container>
         <div className="flex min-h-[65vh] flex-col items-center justify-center gap-4 text-center">
-          <p className="font-bold text-brown">
-            اطلاعات محصولات سبد خرید پیدا نشد.
-          </p>
+          <p className="font-bold text-brown">{t("productsNotFound")}</p>
 
           <button
             type="button"
             onClick={() => setRetryCount((count) => count + 1)}
             className="rounded-xl bg-orange px-6 py-3 font-bold text-white transition-colors hover:bg-caramel"
           >
-            تلاش مجدد
+            {tCommon("retry")}
           </button>
         </div>
       </Container>
@@ -194,21 +194,18 @@ function CartContent() {
         <div className="mb-10 flex items-center justify-between">
           <div>
             <h1 className="mb-2 text-3xl font-extrabold text-brown">
-              سبد خرید شما
+              {t("title")}
             </h1>
 
-            <p className="text-sm text-muted-brown">
-              محصولات انتخاب‌شده برای خرید
-            </p>
+            <p className="text-sm text-muted-brown">{t("subtitle")}</p>
           </div>
 
           <span className="rounded-full bg-[#E3D4C0] px-5 py-2 text-sm font-bold text-brown">
-            {totalQuantity.toLocaleString("fa-IR")} محصول
+            {t("itemsCount", { count: totalQuantity })}
           </span>
         </div>
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[2fr_1fr] lg:gap-8">
-          {" "}
           {/* Cart Products */}
           <div className="space-y-6">
             {validCartProducts.map((product) => {
@@ -231,15 +228,15 @@ function CartContent() {
                       />
                     ) : (
                       <p className="text-sm text-muted-brown">
-                        تصویری برای این محصول وجود ندارد.
+                        {tCommon("noProductImage")}
                       </p>
                     )}
                   </div>
 
                   {/* Product Details */}
-                  <div className="flex flex-col justify-center text-right">
+                  <div className="flex flex-col justify-center text-start">
                     <span className="mb-3 w-fit rounded-full bg-cream px-4 py-2 text-xs font-bold text-caramel">
-                      محصول انتخاب‌شده
+                      {t("selectedProduct")}
                     </span>
 
                     <h2 className="mb-3 text-xl font-extrabold text-brown">
@@ -252,12 +249,14 @@ function CartContent() {
 
                     {/* Unit Price */}
                     <div className="border-t border-cream-border pt-4">
-                      <p className="mb-2 text-xs text-muted-brown">قیمت واحد</p>
+                      <p className="mb-2 text-xs text-muted-brown">
+                        {t("unitPrice")}
+                      </p>
 
                       <p className="text-lg font-bold text-brown">
-                        {product.price.toLocaleString("fa-IR")}
-                        <span className="mr-2 text-xs font-medium text-muted-brown">
-                          تومان
+                        {format.number(product.price)}
+                        <span className="ms-2 text-xs font-medium text-muted-brown">
+                          {tCommon("currency")}
                         </span>
                       </p>
                     </div>
@@ -265,11 +264,11 @@ function CartContent() {
                     {/* Quantity */}
                     <div className="mt-5 flex items-center justify-between">
                       <span className="text-sm font-bold text-brown">
-                        تعداد محصول
+                        {t("quantity")}
                       </span>
 
                       <span className="rounded-xl border border-cream-border bg-cream px-5 py-2 font-bold text-brown">
-                        {product.qty.toLocaleString("fa-IR")}
+                        {format.number(product.qty)}
                       </span>
                     </div>
 
@@ -277,15 +276,13 @@ function CartContent() {
                     <div className="mt-5 flex flex-col gap-4 border-t border-cream-border pt-5 sm:flex-row sm:items-center sm:justify-between">
                       <div>
                         <p className="mb-1 text-xs text-muted-brown">
-                          قیمت نهایی
+                          {t("finalPrice")}
                         </p>
 
                         <p className="text-xl font-extrabold text-orange">
-                          {(product.price * product.qty).toLocaleString(
-                            "fa-IR",
-                          )}
-                          <span className="mr-2 text-xs font-medium text-muted-brown">
-                            تومان
+                          {format.number(product.price * product.qty)}
+                          <span className="ms-2 text-xs font-medium text-muted-brown">
+                            {tCommon("currency")}
                           </span>
                         </p>
                       </div>
@@ -297,33 +294,34 @@ function CartContent() {
               );
             })}
           </div>
+
           {/* Order Summary */}
           <div className="sticky top-6 rounded-3xl border border-cream-border bg-warm-white p-6 shadow-sm">
             <h2 className="mb-6 text-xl font-extrabold text-brown">
-              خلاصه سفارش
+              {t("orderSummary")}
             </h2>
 
             <div className="space-y-5 border-b border-cream-border pb-6">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-brown">تعداد محصولات</span>
+                <span className="text-muted-brown">{t("productCount")}</span>
 
                 <span className="font-bold text-brown">
-                  {totalQuantity.toLocaleString("fa-IR")}
+                  {format.number(totalQuantity)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-brown">قیمت محصولات</span>
+                <span className="text-muted-brown">{t("productsPrice")}</span>
 
                 <span className="font-bold text-brown">
-                  {totalPrice.toLocaleString("fa-IR")} تومان
+                  {format.number(totalPrice)} {tCommon("currency")}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-brown">هزینه ارسال</span>
+                <span className="text-muted-brown">{t("shipping")}</span>
 
-                <span className="font-bold text-green-700">رایگان</span>
+                <span className="font-bold text-green-700">{t("free")}</span>
               </div>
             </div>
 
@@ -331,21 +329,21 @@ function CartContent() {
 
             {/* Discount Amount */}
             <div className="mb-4 flex items-center justify-between text-sm">
-              <span className="text-muted-brown">سود شما از این خرید</span>
+              <span className="text-muted-brown">{t("discountLabel")}</span>
 
               <span className="font-bold text-green-700">
-                {discountAmount.toLocaleString("fa-IR")} تومان
+                {format.number(discountAmount)} {tCommon("currency")}
               </span>
             </div>
 
             {/* Payable Amount */}
             <div className="mt-5 flex items-center justify-between rounded-2xl bg-cream p-4">
-              <span className="font-bold text-brown">مبلغ قابل پرداخت</span>
+              <span className="font-bold text-brown">{t("payable")}</span>
 
               <span className="text-xl font-extrabold text-orange">
-                {finalPrice.toLocaleString("fa-IR")}
-                <span className="mr-1 text-xs font-medium text-muted-brown">
-                  تومان
+                {format.number(finalPrice)}
+                <span className="ms-1 text-xs font-medium text-muted-brown">
+                  {tCommon("currency")}
                 </span>
               </span>
             </div>
@@ -355,14 +353,20 @@ function CartContent() {
               type="button"
               className="mt-6 w-full rounded-xl bg-orange py-4 font-bold text-white shadow-sm transition-colors hover:bg-caramel"
             >
-              ادامه فرایند خرید
+              {t("checkout")}
             </button>
 
             <Link
               href="/store"
               className="mt-4 block text-center text-sm font-medium text-muted-brown transition-colors hover:text-orange"
             >
-              ← بازگشت به فروشگاه
+              <span aria-hidden="true" className="rtl:hidden">
+                ←
+              </span>
+              <span aria-hidden="true" className="ltr:hidden">
+                →
+              </span>{" "}
+              {tCommon("backToStore")}
             </Link>
           </div>
         </div>

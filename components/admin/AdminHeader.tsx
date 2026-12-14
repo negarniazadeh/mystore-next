@@ -1,6 +1,13 @@
 "use client";
 
-import { UserRound, PanelRightClose, PanelRightOpen } from "lucide-react";
+import {
+  UserRound,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelRightClose,
+  PanelRightOpen,
+} from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -10,8 +17,11 @@ import ThemeToggle from "../ThemeToggle";
 
 function AdminHeader() {
   const { open, openMobile, isMobile, toggleSidebar } = useSidebar();
+  const locale = useLocale();
+  const t = useTranslations("Admin.header");
 
   const isSidebarOpen = isMobile ? openMobile : open;
+  const isRtl = locale === "fa";
 
   return (
     <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b bg-background px-3 sm:px-6">
@@ -21,18 +31,24 @@ function AdminHeader() {
           variant="ghost"
           size="icon"
           onClick={toggleSidebar}
-          aria-label={isSidebarOpen ? "بستن منو" : "باز کردن منو"}
+          aria-label={isSidebarOpen ? t("closeMenu") : t("openMenu")}
           className="shrink-0"
         >
           {isSidebarOpen ? (
-            <PanelRightClose className="size-5" />
-          ) : (
+            isRtl ? (
+              <PanelRightClose className="size-5" />
+            ) : (
+              <PanelLeftClose className="size-5" />
+            )
+          ) : isRtl ? (
             <PanelRightOpen className="size-5" />
+          ) : (
+            <PanelLeftOpen className="size-5" />
           )}
         </Button>
 
         <h1 className="truncate text-sm font-semibold sm:text-base">
-          پنل مدیریت
+          {t("title")}
         </h1>
       </div>
 
@@ -48,7 +64,7 @@ function AdminHeader() {
           </Avatar>
 
           <span className="hidden text-sm font-medium sm:inline">
-            مدیر سیستم
+            {t("adminUser")}
           </span>
         </div>
       </div>

@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     // بررسی وجود فایل
     if (!(file instanceof File)) {
       return NextResponse.json(
-        { message: "فایلی ارسال نشده است." },
+        { message: "فایلی ارسال نشده است.", code: "NO_FILE" },
         { status: 400 },
       );
     }
@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     // بررسی فرمت فایل
     if (!ALLOWED_TYPES.includes(file.type)) {
       return NextResponse.json(
-        { message: "فرمت تصویر معتبر نیست." },
+        { message: "فرمت تصویر معتبر نیست.", code: "INVALID_TYPE" },
         { status: 400 },
       );
     }
@@ -31,7 +31,10 @@ export async function POST(request: Request) {
     // بررسی حجم فایل
     if (file.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { message: "حجم تصویر نباید بیشتر از ۵ مگابایت باشد." },
+        {
+          message: "حجم تصویر نباید بیشتر از ۵ مگابایت باشد.",
+          code: "TOO_LARGE",
+        },
         { status: 400 },
       );
     }
@@ -73,7 +76,7 @@ export async function POST(request: Request) {
     console.error("Image upload error:", error);
 
     return NextResponse.json(
-      { message: "آپلود تصویر با خطا مواجه شد." },
+      { message: "آپلود تصویر با خطا مواجه شد.", code: "UPLOAD_FAILED" },
       { status: 500 },
     );
   }
@@ -94,7 +97,7 @@ export async function DELETE(request: Request) {
       )
     ) {
       return NextResponse.json(
-        { message: "شناسه تصاویر معتبر نیست." },
+        { message: "شناسه تصاویر معتبر نیست.", code: "INVALID_PUBLIC_IDS" },
         { status: 400 },
       );
     }
@@ -115,7 +118,10 @@ export async function DELETE(request: Request) {
     console.error("Image deletion error:", error);
 
     return NextResponse.json(
-      { message: "حذف تصاویر از Cloudinary با خطا مواجه شد." },
+      {
+        message: "حذف تصاویر از Cloudinary با خطا مواجه شد.",
+        code: "DELETE_FAILED",
+      },
       { status: 500 },
     );
   }

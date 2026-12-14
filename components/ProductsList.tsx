@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { IProduct } from "@/services/productApi";
 import ProductItem from "./ProductItem";
 
@@ -6,10 +7,12 @@ interface ProductsListProps {
 }
 
 function ProductsList({ products }: ProductsListProps) {
+  const t = useTranslations("Products");
+
   if (products.length === 0) {
     return (
       <p className="py-10 text-center text-sm text-muted-brown">
-        محصولی برای نمایش وجود ندارد.
+        {t("empty")}
       </p>
     );
   }

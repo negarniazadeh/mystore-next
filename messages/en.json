@@ -1,13 +1,226 @@
 {
+  "Metadata": {
+    "title": "My Store",
+    "description": "My Store — Online Shopping"
+  },
   "Navbar": {
     "home": "Home",
     "store": "Store",
     "account": "My Account",
     "cart": "Shopping Cart",
-    "cartAria": "Shopping cart, {count} items",
+    "cartAria": "Shopping cart, {count, plural, =0 {empty} one {# item} other {# items}}",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "switchToEnglish": "Switch to English",
     "switchToPersian": "Switch to Persian"
+  },
+  "ThemeToggle": {
+    "enableLight": "Enable light mode",
+    "enableDark": "Enable dark mode",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode"
+  },
+  "Home": {
+    "heroAlt": "Digital products in the store",
+    "eyebrow": "The world of technology, a smart choice",
+    "titleLine1": "A different experience",
+    "titleLine2": "from the world of",
+    "titleAccent": "technology and innovation",
+    "description": "Experience the latest digital products with excellent quality. Smart choices for modern life are just a few steps away.",
+    "browseProducts": "View products",
+    "visitStore": "Our store"
+  },
+  "Store": {
+    "loading": "Loading products...",
+    "openFilters": "Open product filters",
+    "closeFilters": "Close product filters"
+  },
+  "SearchFilter": {
+    "searchLabel": "Product search",
+    "searchPlaceholder": "Enter a product name...",
+    "priceRange": "Price range",
+    "minPrice": "Minimum price",
+    "maxPrice": "Maximum price",
+    "minPlaceholder": "e.g. 10,000,000",
+    "maxPlaceholder": "e.g. 50,000,000",
+    "apply": "Apply filters",
+    "clear": "Clear filters"
+  },
+  "Products": {
+    "empty": "No products to display.",
+    "viewDetails": "View details"
+  },
+  "ProductDetails": {
+    "loading": "Loading product details...",
+    "badge": "Product details",
+    "priceLabel": "Product price",
+    "quantityLabel": "Product quantity",
+    "thumbnailAria": "Show product image {index}",
+    "thumbnailAlt": "{title} - image {index}"
+  },
+  "Pagination": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "Cart": {
+    "pageLoading": "Loading cart...",
+    "title": "Your shopping cart",
+    "subtitle": "Items selected for purchase",
+    "itemsCount": "{count, plural, =0 {No items} one {# item} other {# items}}",
+    "increaseQuantity": "Increase quantity",
+    "decreaseQuantity": "Decrease quantity",
+    "removeProduct": "Remove product",
+    "removeProductAria": "Remove product from cart",
+    "fetchError": "Failed to load product information.",
+    "emptyTitle": "Your cart is empty!",
+    "emptyLine1": "You haven't added any products to your cart yet.",
+    "emptyLine2": "You can pick your favorite products from the store.",
+    "browseStore": "Browse store",
+    "loading": "Loading product information...",
+    "productsNotFound": "Cart product information could not be found.",
+    "selectedProduct": "Selected product",
+    "unitPrice": "Unit price",
+    "quantity": "Quantity",
+    "finalPrice": "Final price",
+    "orderSummary": "Order summary",
+    "productCount": "Number of products",
+    "productsPrice": "Products price",
+    "shipping": "Shipping",
+    "free": "Free",
+    "discountLabel": "Your savings",
+    "payable": "Payable amount",
+    "checkout": "Continue checkout"
+  },
+  "Coupon": {
+    "title": "Have a coupon?",
+    "description": "Enter your coupon code and enjoy your purchase.",
+    "placeholder": "Coupon code...",
+    "apply": "Apply",
+    "checking": "Checking...",
+    "empty": "Please enter a coupon code.",
+    "invalid": "The coupon code is invalid.",
+    "success": "Coupon applied successfully.",
+    "error": "Failed to check the coupon code."
+  },
+  "Auth": {
+    "title": "Welcome back!",
+    "subtitle": "Enter your account information to sign in.",
+    "email": "Email",
+    "emailPlaceholder": "example@email.com",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "rememberMe": "Remember me",
+    "forgotPassword": "Forgot your password?",
+    "error": "The email or password is incorrect.",
+    "submit": "Sign in",
+    "noAccount": "Don't have an account yet?",
+    "register": "Sign up",
+    "visualTitle": "Welcome to our store",
+    "visualDescription": "A simple and enjoyable experience buying digital products, just a few clicks away."
+  },
+  "Admin": {
+    "header": {
+      "title": "Admin panel",
+      "adminUser": "System admin",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu"
+    },
+    "sidebar": {
+      "groupLabel": "Store management",
+      "dashboard": "Dashboard",
+      "products": "Products",
+      "orders": "Orders",
+      "users": "Users",
+      "settings": "Settings",
+      "viewStore": "View store",
+      "logout": "Sign out",
+      "closeMenu": "Close menu",
+      "mobileTitle": "Sidebar",
+      "mobileDescription": "Displays the mobile sidebar."
+    },
+    "products": {
+      "listTitle": "Product management",
+      "listSubtitle": "Manage your store products.",
+      "addProduct": "Add product",
+      "newTitle": "Add a new product",
+      "newSubtitle": "Enter the new product information.",
+      "editTitle": "Edit product",
+      "editSubtitle": "Edit the product information."
+    },
+    "table": {
+      "title": "Products list",
+      "subtitle": "Products registered in the store",
+      "product": "Product",
+      "id": "ID",
+      "price": "Price",
+      "status": "Status",
+      "actions": "Actions",
+      "noImage": "No image",
+      "registered": "Registered",
+      "editAria": "Edit {title}",
+      "editTitle": "Edit product",
+      "empty": "No products have been registered yet."
+    },
+    "form": {
+      "titleLabel": "Product title",
+      "titlePlaceholder": "Enter the product title",
+      "descriptionLabel": "Product description",
+      "descriptionPlaceholder": "Enter the product description",
+      "priceLabel": "Product price (Toman)",
+      "pricePlaceholder": "Enter the product price",
+      "imagesLabel": "Product images",
+      "imagesHelp": "Allowed formats: JPG, PNG, and WEBP. Maximum size per image is 5 MB.",
+      "uploading": "Uploading images...",
+      "primaryBadge": "Primary image",
+      "setPrimary": "Set as primary image",
+      "removeImage": "Remove image",
+      "imageAlt": "Product image {index}",
+      "submit": "Create product",
+      "save": "Save changes",
+      "saving": "Saving...",
+      "waitForUpload": "Please wait until image uploads finish.",
+      "minImage": "Select at least one image for the product.",
+      "uploadFailed": "Image upload failed.",
+      "uploadPartial": "{failed} of {total} images failed to upload. {reason}",
+      "tryAgain": "Please try again.",
+      "invalidResponse": "The server response is invalid.",
+      "incompleteImage": "Image information was not received completely.",
+      "oldImageDeleteFailed": "Failed to delete old images.",
+      "cloudinaryDeletePartial": "Some images were not deleted from Cloudinary.",
+      "savedBut": "Product saved, but {error}",
+      "savedButImages": "Product saved, but deleting images failed.",
+      "saveFailed": "Failed to save product information."
+    },
+    "deleteDialog": {
+      "triggerAria": "Delete {title}",
+      "title": "Delete product",
+      "description": "Are you sure you want to delete \"{title}\"? This action cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Delete product",
+      "deleting": "Deleting...",
+      "error": "Failed to delete the product. Please try again."
+    },
+    "uploadErrors": {
+      "NO_FILE": "No file was sent.",
+      "INVALID_TYPE": "The image format is invalid.",
+      "TOO_LARGE": "The image size must not exceed 5 MB.",
+      "UPLOAD_FAILED": "Image upload failed.",
+      "INVALID_PUBLIC_IDS": "The image identifiers are invalid.",
+      "DELETE_FAILED": "Failed to delete images from Cloudinary."
+    }
+  },
+  "Common": {
+    "currency": "Toman",
+    "retry": "Try again",
+    "productFilters": "Product filters",
+    "backToStore": "Back to store",
+    "noProductImage": "No image available for this product."
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved.",
+    "backHome": "Back to home"
   }
 }

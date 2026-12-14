@@ -1,4 +1,5 @@
 import React from "react";
+import { getLocale } from "next-intl/server";
 
 import AdminSidebar from "@/components/admin/AdminSidebar";
 import AdminHeader from "@/components/admin/AdminHeader";
@@ -9,10 +10,13 @@ interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-function AdminLayout({ children }: AdminLayoutProps) {
+async function AdminLayout({ children }: AdminLayoutProps) {
+  const locale = await getLocale();
+  const direction = locale === "fa" ? "rtl" : "ltr";
+
   return (
     <SidebarProvider defaultOpen={true}>
-      <div className="admin-theme flex min-h-svh w-full" dir="rtl">
+      <div className="admin-theme flex min-h-svh w-full" dir={direction}>
         <AdminSidebar />
 
         <SidebarInset className="min-w-0 flex-1">

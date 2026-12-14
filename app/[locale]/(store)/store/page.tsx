@@ -5,6 +5,7 @@ import Pagination from "@/components/pagination";
 import { getProducts } from "@/services/productApi";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { useTranslations } from "next-intl";
 
 type StoreSearchParams = {
   page?: string;
@@ -81,10 +82,12 @@ async function StoreContent({ searchParams }: StoreProps) {
 }
 
 function Store({ searchParams }: StoreProps) {
+  const t = useTranslations("Store");
+
   return (
     <Container>
       <StoreLayout>
-        <Suspense fallback={<p>در حال دریافت محصولات...</p>}>
+        <Suspense fallback={<p>{t("loading")}</p>}>
           <StoreContent searchParams={searchParams} />
         </Suspense>
       </StoreLayout>

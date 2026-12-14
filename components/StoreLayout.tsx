@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 import SearchFilter from "@/components/SearchFilter";
 
 interface StoreLayoutProps {
@@ -8,6 +9,10 @@ interface StoreLayoutProps {
 }
 
 function StoreLayout({ children }: StoreLayoutProps) {
+  const locale = useLocale();
+  const t = useTranslations("Store");
+  const tCommon = useTranslations("Common");
+  const direction = locale === "fa" ? "rtl" : "ltr";
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   function toggleFilter() {
@@ -15,7 +20,7 @@ function StoreLayout({ children }: StoreLayoutProps) {
   }
 
   return (
-    <div dir="rtl">
+    <div dir={direction}>
       {/* Header */}
       <div className="mb-5 flex items-center justify-between">
         <button
@@ -23,13 +28,11 @@ function StoreLayout({ children }: StoreLayoutProps) {
           onClick={toggleFilter}
           aria-expanded={isFilterOpen}
           aria-controls="store-filter"
-          aria-label={
-            isFilterOpen ? "بستن فیلتر محصولات" : "باز کردن فیلتر محصولات"
-          }
+          aria-label={isFilterOpen ? t("closeFilters") : t("openFilters")}
           className="flex items-center gap-2 rounded-lg border border-cream-border px-3 py-2 text-sm font-semibold text-brown transition hover:bg-orange/10"
         >
           <span aria-hidden="true">{isFilterOpen ? "−" : "+"}</span>
-          <span>فیلتر محصولات</span>
+          <span>{tCommon("productFilters")}</span>
         </button>
       </div>
 

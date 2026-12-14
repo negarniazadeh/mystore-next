@@ -5,7 +5,7 @@ import "../globals.css";
 
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 
 import ShoppingCartContextProvider from "@/contex/ShoppingCartContext";
 import ThemeProvider from "@/components/providers/ThemeProvider";
@@ -20,10 +20,25 @@ const geist = Geist({
   variable: "--font-sans",
 });
 
-export const metadata: Metadata = {
-  title: "My Store",
-  description: "My Store - Online Shopping",
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata" });
+
+  return {
+    title: t("title"),
+    description: t("description"),
+  };
+}
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({
     locale,
